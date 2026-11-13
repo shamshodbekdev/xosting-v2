@@ -1,0 +1,102 @@
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import { notFound } from "next/navigation";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { MotionProvider } from "@/components/ui/MotionProvider";
+import { htmlLang, localePath, locales, ogLocale, routing } from "@/i18n/routing";
+import { SITE } from "@/lib/site";
+import "../globals.css";
+
+const inter = Inter({
+  variable: "--font-inter",
+  // Cyrillic subsets are needed for Uzbek Cyrillic and Russian
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  display: "swap",
+});
+
+type LayoutProps = {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+};
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export const viewport: Viewport = {
+  themeColor: "#080B12",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export async function generateMetadata({ params }: Omit<LayoutProps, "children">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    metadataBase: new URL(SITE.url),
+    title: { default: t("title"), template: `%s · ${SITE.name}` },
+    description: t("description"),
+    keywords: t("keywords").split(",").map((k) => k.trim()),
+    applicationName: SITE.name,
+    authors: [{ name: SITE.name, url: SITE.url }],
+    creator: SITE.name,
+    publisher: SITE.name,
+    formatDetection: { telephone: false, email: false, address: false },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
+    manifest: "/site.webmanifest",
+    alternates: {
+      canonical: localePath(locale),
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [htmlLang[l], localePath(l)])),
+        "x-default": localePath(routing.defaultLocale),
+      },
+    },
+    openGraph: {
+      type: "website",
+      url: `${SITE.url}${localePath(locale)}`,
+      siteName: SITE.name,
+      title: t("ogTitle"),
+      description: t("ogDescription"),
+      locale: ogLocale[locale],
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("ogTitle"),
+      description: t("ogDescription"),
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
+  };
+}
+
+export default async function LocaleLayout({ children, params }: LayoutProps) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
+  return (
+    <html lang={htmlLang[locale]} className={inter.variable} data-scroll-behavior="smooth">
+      <body className="min-h-dvh bg-ink-950 antialiased">
+        <NextIntlClientProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
