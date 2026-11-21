@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# xosting.net — Marketing Site
 
-## Getting Started
+[![CI](https://github.com/shamshodbekdev/xosting-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/shamshodbekdev/xosting-v2/actions/workflows/ci.yml)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-First, run the development server:
+The public website of **xosting.net**, a web hosting and domain provider in Uzbekistan.
+It presents hosting plans, domain search, the ISPmanager control panel and the payment
+methods customers can use, in four languages.
+
+**Live:** [xosting.net](https://xosting.net)
+
+## Features
+
+- **Four locales:** Uzbek (Latin, default at `/`), Uzbek (Cyrillic), English and Russian
+  via `next-intl`. Uzbek is always the default; the browser language never triggers a redirect.
+- **Localized SEO:** per-locale metadata, `hreflang` alternates, generated Open Graph
+  images (`opengraph-image.tsx`), `sitemap.xml` and `robots.txt`.
+- **Page sections:** hero with an ISPmanager 6 panel preview, domain search, pricing,
+  features, payment methods (Click, Payme, Paynet, Uzcard, Humo, Visa, Mastercard and others),
+  Telegram bot integration with a code window, tech stack, testimonials, FAQ and CTA.
+- **Motion that respects users:** Framer Motion reveals, spotlight cards and an aurora
+  background, all disabled under `prefers-reduced-motion`.
+- **Live chat widget** linking to Telegram support.
+- **Single source of truth** for contact details, URLs and the panel host in
+  [`src/lib/site.ts`](src/lib/site.ts).
+- **Catch-all 404** per locale, so unknown paths render a translated not-found page.
+
+## Tech stack
+
+| Area | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19 |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS 4 |
+| i18n | next-intl 4 |
+| Animation | Framer Motion |
+| Icons | Lucide + custom brand SVGs |
+| Quality | ESLint (`eslint-config-next`), CI on every push |
+
+## Getting started
+
+Requires Node.js 20 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | Description |
+|---|---|
+| `npm run dev` | Dev server with hot reload |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+.
+├── messages/               # Translations: uz.json, uz-cyrl.json, en.json, ru.json
+├── public/                 # Logos, favicons, payment and avatar images
+└── src/
+    ├── app/
+    │   ├── [locale]/       # Localized layout, page, OG image, not-found
+    │   ├── robots.ts
+    │   └── sitemap.ts
+    ├── components/
+    │   ├── layout/         # Navbar, Footer
+    │   ├── sections/       # Hero, Pricing, DomainSearch, IspPanel, Payments, FAQ, …
+    │   └── ui/             # Button, Reveal, SpotlightCard, LanguageSwitcher, LiveChat, …
+    ├── i18n/               # Routing, request config, typed navigation helpers
+    ├── lib/                # Site config, brand icons, utilities
+    └── proxy.ts            # Locale routing (Next.js 16 proxy)
+```
 
-## Learn More
+## Adding a translation
 
-To learn more about Next.js, take a look at the following resources:
+1. Add the key to every file in `messages/`. Message keys are typed from
+   `messages/uz.json` (see `src/global.d.ts`), so referencing a key that does not
+   exist there fails the type check.
+2. Use it with `useTranslations("Section")` in client components or
+   `getTranslations` in server components.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Related repositories
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Repository | Purpose |
+|---|---|
+| [xosting-backend](https://github.com/shamshodbekdev/xosting-backend) | Microservices backend (Go, Django, FastAPI) |
+| [auth-xosting](https://github.com/shamshodbekdev/auth-xosting) | Sign-in and registration ([auth.xosting.net](https://auth.xosting.net)) |
+| my-xosting | Customer dashboard ([my.xosting.net](https://my.xosting.net)) |
+| admin-xosting | Staff back office |
