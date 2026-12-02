@@ -155,20 +155,25 @@
         "features": [
           "1 website",
           "5 GB NVMe SSD",
+          "10% CPU · 256 MB RAM",
+          "1 email account",
+          "1 MySQL database",
+          "100,000 files (inodes)",
           "Unlimited bandwidth",
-          "Free SSL certificate",
-          "5 email accounts",
-          "Weekly backups"
+          "Free SSL certificate"
         ]
       },
       "business": {
         "description": "For small businesses and online stores.",
         "features": [
           "5 websites",
-          "20 GB NVMe SSD",
+          "15 GB NVMe SSD",
+          "25% CPU · 512 MB RAM",
+          "10 email accounts",
+          "5 MySQL databases",
+          "250,000 files (inodes)",
           "Unlimited bandwidth",
           "Free SSL certificate",
-          "25 email accounts",
           "Daily backups"
         ]
       },
@@ -176,10 +181,13 @@
         "description": "Powerful resources for high-traffic projects.",
         "features": [
           "20 websites",
-          "50 GB NVMe SSD",
+          "40 GB NVMe SSD",
+          "50% CPU · 1 GB RAM",
+          "50 email accounts",
+          "20 MySQL databases",
+          "500,000 files (inodes)",
           "Unlimited bandwidth",
           "Free SSL certificate",
-          "Unlimited email accounts",
           "Daily backups"
         ]
       },
@@ -188,9 +196,13 @@
         "features": [
           "Unlimited websites",
           "100 GB NVMe SSD",
+          "75% CPU · 2 GB RAM",
+          "Unlimited email accounts",
+          "Unlimited MySQL databases",
+          "1,000,000 files (inodes)",
           "Unlimited bandwidth",
           "Free SSL certificate",
-          "Dedicated resources",
+          "Daily backups",
           "Priority 24/7 support"
         ]
       }
