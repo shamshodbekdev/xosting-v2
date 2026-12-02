@@ -211,7 +211,7 @@
   "Payments": {
     "eyebrow": "Payment methods",
     "title": "Pay the way you prefer",
-    "subtitle": "Pay through Checkout.uz with Payme, Click, Uzcard and Humo, or by a direct transfer to a HUMO card."
+    "subtitle": "Pay through Checkout.uz with Payme, Click, Humo, Uzcard and other banking apps, or by a direct transfer to a HUMO card."
   },
   "Testimonials": {
     "eyebrow": "Testimonials",
@@ -274,7 +274,7 @@
       },
       {
         "q": "Which payment methods are available?",
-        "a": "Top up your balance through Checkout.uz (Payme, Click, Uzcard, Humo) or by a transfer to a HUMO card; services are paid from the balance."
+        "a": "Top up your balance through Checkout.uz (Payme, Click, Humo, Uzcard and other banking apps) or by a transfer to a HUMO card; services are paid from the balance."
       },
       {
         "q": "Can I change my plan later?",

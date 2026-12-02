@@ -7,15 +7,20 @@ import { SectionHeading } from "../ui/SectionHeading";
 
 type Logo = { file: string; name: string; w: number; h: number };
 
-/** Only what customers can really pay with: CHECKOUT.UZ (Payme, Click, Uzcard, Humo) and HUMO transfers */
+/** What customers can really pay with: apps and cards on the CHECKOUT.UZ page, and HUMO transfers */
 const LOGOS: Logo[] = [
   { file: "click-uz-icon.png", name: "Click", w: 480, h: 240 },
   { file: "payme-uz-icon.png", name: "Payme", w: 480, h: 140 },
-  { file: "uzcard.png", name: "Uzcard", w: 480, h: 192 },
   { file: "humo.png", name: "Humo", w: 480, h: 288 },
+  { file: "uzcard.png", name: "Uzcard", w: 480, h: 192 },
+  { file: "paynet.png", name: "Paynet", w: 480, h: 103 },
+  { file: "oson.png", name: "Oson", w: 480, h: 173 },
+  { file: "xazna.png", name: "Xazna", w: 480, h: 92 },
+  { file: "paylov-uz.png", name: "Paylov", w: 192, h: 72 },
+  { file: "plum-uz.png", name: "Plum", w: 183, h: 72 },
 ];
 /** Repeated so one half of the track is wider than the screen */
-const ROW: Logo[] = [...LOGOS, ...LOGOS, ...LOGOS];
+const ROW: Logo[] = [...LOGOS, ...LOGOS];
 
 function MarqueeRow({ logos, reverse, duration }: { logos: Logo[]; reverse?: boolean; duration: string }) {
   // The list is rendered twice so the -50% translate loops seamlessly
