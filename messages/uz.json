@@ -211,7 +211,7 @@
   "Payments": {
     "eyebrow": "To'lov tizimlari",
     "title": "O'zingizga qulay usulda to'lang",
-    "subtitle": "Mahalliy va xalqaro to'lov tizimlari, shuningdek kriptovalyuta qabul qilinadi."
+    "subtitle": "Checkout.uz orqali Payme, Click, Uzcard va Humo bilan yoki HUMO kartaga to'g'ridan-to'g'ri o'tkazma orqali to'lang."
   },
   "Testimonials": {
     "eyebrow": "Mijozlar fikri",
@@ -274,7 +274,7 @@
       },
       {
         "q": "Qaysi to'lov usullari mavjud?",
-        "a": "Click, Payme, Paynet, Oson, Xazna, Humo, Uzcard, Visa, Mastercard va kriptovalyuta orqali to'lashingiz mumkin."
+        "a": "Balansni Checkout.uz orqali (Payme, Click, Uzcard, Humo) yoki HUMO kartaga o'tkazma bilan to'ldirasiz, xizmatlar shu balansdan to'lanadi."
       },
       {
         "q": "Tarifni keyinroq o'zgartirsam bo'ladimi?",
