@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { htmlLang, localePath, locales, ogLocale, routing } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
@@ -85,6 +85,13 @@ export async function generateMetadata({ params }: Omit<LayoutProps, "children">
   };
 }
 
+/** Only what client components translate goes to the browser (the rest renders on the server) */
+const CLIENT_NAMESPACES = ["Common", "Nav", "Hero", "Pricing", "FAQ", "Chat"] as const;
+
+function pick(messages: Record<string, unknown>, keys: readonly string[]) {
+  return Object.fromEntries(keys.filter((k) => k in messages).map((k) => [k, messages[k]]));
+}
+
 export default async function LocaleLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -93,7 +100,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   return (
     <html lang={htmlLang[locale]} className={inter.variable} data-scroll-behavior="smooth">
       <body className="min-h-dvh bg-ink-950 antialiased">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={pick(await getMessages(), CLIENT_NAMESPACES)}>
           <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
       </body>

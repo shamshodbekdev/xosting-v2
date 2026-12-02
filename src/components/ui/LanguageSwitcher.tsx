@@ -53,7 +53,7 @@ export function LanguageSwitcher({ className, align = "right" }: { className?: s
       >
         <Flag locale={locale} />
         <span>{localeLabels[locale].short}</span>
-        <ChevronDown className={cn("h-3.5 w-3.5 text-white/50 transition-transform duration-300", open && "rotate-180")} />
+        <ChevronDown className={cn("h-3.5 w-3.5 text-white/60 transition-transform duration-300", open && "rotate-180")} />
       </button>
 
       <AnimatePresence>

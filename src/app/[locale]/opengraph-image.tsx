@@ -27,7 +27,7 @@ export default async function OpengraphImage() {
       >
         <img src={logoSrc} width={600} height={130} alt="" />
         <div style={{ marginTop: 40, fontSize: 40, color: "rgba(255,255,255,0.75)", display: "flex" }}>
-          NVMe SSD · Free SSL · DDoS · 99.99% Uptime · 24/7
+          NVMe SSD · Free SSL · CloudLinux · ISPmanager 6
         </div>
       </div>
     ),

@@ -61,7 +61,7 @@ export function TechStack() {
                   </span>
                   <span className="relative">
                     <span className="block text-sm font-semibold leading-tight text-white">{icon.title}</span>
-                    <span className="mt-1 block text-xs text-white/45">{t(`categories.${category}`)}</span>
+                    <span className="mt-1 block text-xs text-white/60">{t(`categories.${category}`)}</span>
                   </span>
                 </div>
               </Reveal>
@@ -70,7 +70,7 @@ export function TechStack() {
         </ul>
 
         <Reveal delay={0.2}>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-white/45">{t("note")}</p>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-white/60">{t("note")}</p>
         </Reveal>
       </div>
     </section>

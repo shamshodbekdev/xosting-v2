@@ -11,6 +11,13 @@ import { IspPanel } from "./IspPanel";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+/** Above-the-fold text must paint on the first frame (LCP): it slides in, it never starts hidden */
+const slideUp = (delay: number) => ({
+  initial: { y: 14 },
+  animate: { y: 0 },
+  transition: { duration: 0.8, delay, ease },
+});
+
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 22, filter: "blur(8px)" },
   animate: { opacity: 1, y: 0, filter: "blur(0px)" },
@@ -40,15 +47,15 @@ export function Hero() {
           >
             <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-brand-500 to-cyan-glow px-2.5 py-0.5 text-[11px] font-semibold text-white">
               <Sparkles className="h-3 w-3" />
-              NVMe
+              {t("badgeTag")}
             </span>
             {t("badge")}
-            <ArrowRight className="h-3.5 w-3.5 text-white/50 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-3.5 w-3.5 text-white/60 transition-transform group-hover:translate-x-0.5" />
           </motion.a>
 
           <motion.h1
             id="hero-title"
-            {...fadeUp(0.08)}
+            {...slideUp(0)}
             className="text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[5.25rem]"
           >
             <span className="text-gradient-soft">{t("title")}</span>
@@ -57,8 +64,8 @@ export function Hero() {
           </motion.h1>
 
           <motion.p
-            {...fadeUp(0.16)}
-            className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-white/60 sm:text-lg md:text-xl"
+            {...slideUp(0.05)}
+            className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-white/70 sm:text-lg md:text-xl"
           >
             {t("subtitle")}
           </motion.p>
@@ -79,7 +86,7 @@ export function Hero() {
 
           <motion.ul
             {...fadeUp(0.4)}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/55"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/70"
           >
             {(["ssl", "migration", "setup"] as const).map((k) => (
               <li key={k} className="flex items-center gap-1.5">

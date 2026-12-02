@@ -15,19 +15,19 @@ export function Footer() {
     {
       title: t("services"),
       links: [
-        { label: t("links.hosting"), href: "#pricing" },
-        { label: t("links.domains"), href: "#top" },
-        { label: t("links.bots"), href: "#telegram-bots" },
-        { label: t("links.ssl"), href: "#features" },
-        { label: t("links.migration"), href: "#features" },
+        { label: t("links.hosting"), href: "/#pricing" },
+        { label: t("links.domains"), href: "/#domain" },
+        { label: t("links.bots"), href: "/#telegram-bots" },
+        { label: t("links.ssl"), href: "/#features" },
+        { label: t("links.migration"), href: "/#features" },
       ],
     },
     {
       title: t("company"),
       links: [
-        { label: t("links.pricing"), href: "#pricing" },
-        { label: t("links.testimonials"), href: "#testimonials" },
-        { label: t("links.faq"), href: "#faq" },
+        { label: t("links.pricing"), href: "/#pricing" },
+        { label: t("links.how"), href: "/#how" },
+        { label: t("links.faq"), href: "/#faq" },
         { label: t("links.login"), href: SITE.authUrl },
         { label: t("links.register"), href: SITE.registerUrl },
       ],
@@ -59,7 +59,7 @@ export function Footer() {
             <Link href="/" className="inline-block rounded-lg" aria-label="xosting.net">
               <Logo className="h-7" />
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/50">{t("about")}</p>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">{t("about")}</p>
             <ul className="mt-6 flex gap-2.5">
               {socials.map(({ label, href, icon: Icon }) => (
                 <li key={href}>
@@ -83,9 +83,15 @@ export function Footer() {
               <ul className="mt-5 space-y-3">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a href={l.href} className="text-sm text-white/50 transition-colors hover:text-white">
-                      {l.label}
-                    </a>
+                    {l.href.startsWith("/") ? (
+                      <Link href={l.href} className="text-sm text-white/65 transition-colors hover:text-white">
+                        {l.label}
+                      </Link>
+                    ) : (
+                      <a href={l.href} className="text-sm text-white/65 transition-colors hover:text-white">
+                        {l.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -106,7 +112,7 @@ export function Footer() {
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-xs text-white/40">{label}</span>
+                      <span className="block text-xs text-white/60">{label}</span>
                       <span className="block truncate text-sm text-white/75 transition-colors group-hover:text-white">{value}</span>
                     </span>
                   </a>
@@ -116,17 +122,18 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse items-center justify-between gap-4 border-t border-white/[0.06] pt-8 text-sm text-white/40 sm:flex-row">
+        <div className="mt-14 flex flex-col-reverse items-center justify-between gap-4 border-t border-white/[0.06] pt-8 text-sm text-white/60 sm:flex-row">
           <p>
             © {year} xosting.net. {t("rights")}
           </p>
-          <p className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-emerald-400" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            {t("status")}
-          </p>
+          <nav aria-label={t("legal")} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link href="/terms" className="py-1 transition-colors hover:text-white">
+              {t("links.terms")}
+            </Link>
+            <Link href="/privacy" className="py-1 transition-colors hover:text-white">
+              {t("links.privacy")}
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

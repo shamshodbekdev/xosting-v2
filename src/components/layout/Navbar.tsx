@@ -3,21 +3,26 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, LogIn, Menu, X } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
+import { localePath, type Locale } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "../ui/Button";
 import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 import { Logo } from "../ui/Logo";
 
-const NAV_ITEMS = ["features", "pricing", "payments", "testimonials", "faq"] as const;
+const NAV_ITEMS = ["features", "pricing", "how", "payments", "faq"] as const;
 
 export function Navbar() {
   const t = useTranslations("Nav");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const locale = useLocale() as Locale;
+  const pathname = usePathname();
+  // Section links work from every page: on the home page they scroll, elsewhere they go home first
+  const sectionHref = (id: string) => (pathname === "/" ? `#${id}` : `${localePath(locale)}#${id}`);
 
   // Glass background once the page is scrolled
   useEffect(() => {
@@ -77,7 +82,7 @@ export function Navbar() {
           {NAV_ITEMS.map((id) => (
             <li key={id} className="relative">
               <a
-                href={`#${id}`}
+                href={sectionHref(id)}
                 className={cn(
                   "relative z-10 block rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
                   active === id ? "text-white" : "text-white/60 hover:text-white",
@@ -149,7 +154,7 @@ export function Navbar() {
                     transition={{ delay: 0.04 * i + 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <a
-                      href={`#${id}`}
+                      href={sectionHref(id)}
                       onClick={() => setOpen(false)}
                       className="flex items-center justify-between border-b border-white/[0.06] py-4 text-2xl font-medium tracking-tight text-white/90 transition-colors hover:text-white"
                     >

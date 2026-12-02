@@ -133,7 +133,7 @@ export function BotCodeWindow({ reply, tabsLabel, status }: { reply: string; tab
               onClick={() => setActive(i)}
               className={cn(
                 "flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
-                i === active ? "bg-white/[0.08] text-white" : "text-white/45 hover:bg-white/[0.04] hover:text-white/75",
+                i === active ? "bg-white/[0.08] text-white" : "text-white/60 hover:bg-white/[0.04] hover:text-white/75",
               )}
             >
               <BrandMark slug={s.slug} className="h-3.5 w-3.5" />

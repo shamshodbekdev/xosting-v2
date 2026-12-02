@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, Crown } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { SITE } from "@/lib/site";
+import { useLocale, useTranslations } from "next-intl";
+import { orderUrl } from "@/lib/site";
 import { cn, formatPrice } from "@/lib/utils";
 import { ButtonLink } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
@@ -24,6 +24,7 @@ const YEARLY_DISCOUNT = 0.2;
 export function Pricing() {
   const t = useTranslations("Pricing");
   const tc = useTranslations("Common");
+  const locale = useLocale();
   const [billing, setBilling] = useState<Billing>("monthly");
 
   return (
@@ -99,7 +100,7 @@ export function Pricing() {
                   )}
 
                   <h3 className="text-lg font-semibold tracking-tight text-white">{plan.name}</h3>
-                  <p className="mt-1.5 min-h-[2.75rem] text-sm leading-relaxed text-white/50">
+                  <p className="mt-1.5 min-h-[2.75rem] text-sm leading-relaxed text-white/60">
                     {t(`plans.${plan.key}.description`)}
                   </p>
 
@@ -118,18 +119,18 @@ export function Pricing() {
                         </motion.span>
                       </AnimatePresence>
                     </div>
-                    <span className="text-sm text-white/45">
+                    <span className="text-sm text-white/60">
                       {tc("currency")} {tc("perMonth")}
                     </span>
                   </div>
-                  <p className="mt-1 h-5 text-xs text-white/40">
+                  <p className="mt-1 h-5 text-xs text-white/60">
                     {billing === "yearly"
                       ? t("billedYearly", { total: formatPrice(perMonth * 12) })
                       : t("billedMonthly")}
                   </p>
 
                   <ButtonLink
-                    href={`${SITE.registerUrl}?plan=${plan.key}&billing=${billing}`}
+                    href={orderUrl(locale, { plan: plan.key, cycle: billing })}
                     variant={popular ? "primary" : "secondary"}
                     className="mt-6 w-full"
                   >

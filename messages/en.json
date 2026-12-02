@@ -1,10 +1,10 @@
 {
   "Metadata": {
     "title": "xosting.net — Fast, reliable hosting in Uzbekistan",
-    "description": "NVMe SSD servers, free SSL, DDoS protection and 24/7 support. Launch your website in minutes.",
+    "description": "Hosting on NVMe SSD with free SSL, the ISPmanager 6 panel and CloudLinux isolation. Launch your site in minutes. Plans from 12,000 UZS a month.",
     "keywords": "hosting, web hosting, domain, NVMe hosting, SSL, Uzbekistan hosting, website hosting",
     "ogTitle": "xosting.net — Lightning-fast hosting for your website",
-    "ogDescription": "99.99% uptime, NVMe SSD, DDoS protection and 24/7 support. Plans from 12,000 UZS per month."
+    "ogDescription": "NVMe SSD, free SSL, ISPmanager 6 and CloudLinux. Pay via Checkout.uz or HUMO. Plans from 12,000 UZS a month."
   },
   "Common": {
     "skip": "Skip to main content",
@@ -15,20 +15,20 @@
     "features": "Features",
     "pricing": "Pricing",
     "payments": "Payments",
-    "testimonials": "Customers",
     "faq": "FAQ",
     "login": "Log in",
     "start": "Get started",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "language": "Choose language",
-    "home": "Home"
+    "home": "Home",
+    "how": "How it works"
   },
   "Hero": {
-    "badge": "New: NVMe Gen4 servers",
+    "badge": "ISPmanager 6 + CloudLinux · free SSL",
     "title": "Lightning-fast hosting",
     "titleHighlight": "for your website",
-    "subtitle": "Reliable infrastructure with NVMe SSD, free SSL and DDoS protection. Launch your project in minutes — we take care of the rest.",
+    "subtitle": "NVMe SSD, free SSL and CloudLinux isolating every site. Launch your project in minutes — we take care of the rest.",
     "searchLabel": "Domain search",
     "searchPlaceholder": "Enter a domain name, e.g. my-website",
     "searchButton": "Search",
@@ -42,58 +42,71 @@
       "setup": "Instant setup"
     },
     "panel": {
-      "status": "All systems operational",
+      "status": "Account active",
       "alt": "isp.xosting.net — the ISPmanager 6 control panel: websites, databases, mail and server resources"
+    },
+    "badgeTag": "New",
+    "domain": {
+      "checking": "Checking...",
+      "available": "{domain} is available!",
+      "taken": "{domain} is taken",
+      "unknown": "Couldn't check {domain} right now",
+      "perYear": "{price} UZS / year",
+      "order": "Register",
+      "others": "Other zones",
+      "error": "The check failed. Check your connection and try again.",
+      "unsupported": "This zone isn't sold. Available: {zones}",
+      "withHosting": "Ordered together with hosting"
     }
   },
   "Trust": {
-    "label": "Reliable infrastructure",
-    "uptime": {
-      "value": "99.99%",
-      "label": "Uptime guarantee"
-    },
+    "label": "About us in numbers",
     "support": {
-      "value": "24/7",
-      "label": "Expert support"
+      "value": "Live chat",
+      "label": "and Telegram support"
     },
     "nvme": {
       "value": "NVMe SSD",
-      "label": "Ultra-fast storage"
+      "label": "Fast disks"
     },
-    "ddos": {
-      "value": "DDoS",
-      "label": "Attack protection"
+    "monitoring": {
+      "value": "24/7",
+      "label": "Server monitoring"
+    },
+    "isolation": {
+      "value": "CloudLinux",
+      "label": "Every site isolated"
     }
   },
   "Features": {
     "eyebrow": "Features",
     "title": "Everything in one place.",
     "titleHighlight": "No compromises.",
-    "subtitle": "Speed, security and simplicity — everything a modern project needs is included in every plan.",
+    "subtitle": "Speed, security and convenience — what a modern site needs is already in the plans.",
     "items": {
       "speed": {
         "title": "NVMe SSD speed",
-        "description": "Storage up to 10× faster than regular SSDs. Pages load in the blink of an eye."
+        "description": "NVMe disks, nginx and PHP 8 (LSAPI) — pages and databases respond fast."
       },
       "security": {
-        "title": "Free SSL & DDoS protection",
-        "description": "Automatic SSL certificates for every domain and multi-layer protection against attacks."
+        "title": "Free SSL and protection",
+        "description": "Automatic Let's Encrypt SSL for every domain, CageFS isolation and protection against password guessing."
       },
       "backup": {
-        "title": "Automatic backups",
-        "description": "Your data is backed up daily. Roll back to any point with a single click."
+        "title": "Daily backups",
+        "description": "From the Business plan up, sites, databases and mail are backed up every day; we restore them when needed."
       },
       "location": {
-        "title": "Low local latency",
-        "description": "Minimal latency and a stable connection for visitors in Uzbekistan."
+        "title": "Reliable data centre",
+        "description": "A modern data centre in Amsterdam, AMD EPYC processors and automatic monitoring around the clock."
       },
       "panel": {
-        "title": "Intuitive control panel",
-        "description": "Manage domains, email, databases and files from one intuitive dashboard."
+        "title": "ISPmanager 6 panel",
+        "description": "Manage sites, domains, mail, databases and files from one convenient panel."
       },
       "migration": {
         "title": "Free migration",
-        "description": "We move your website from any other host for free, with zero downtime."
+        "description": "We move your site from another host for free — files, database and mail included."
       }
     }
   },
@@ -124,7 +137,7 @@
     },
     "supported": "Fully supported",
     "perks": {
-      "uptime": "Runs around the clock with 99.99% uptime",
+      "uptime": "Runs around the clock, with monitoring",
       "webhook": "Free SSL certificate for webhooks",
       "panel": "Manage Python and Node.js apps from ISPmanager",
       "support": "Hands-on help launching your bot"
@@ -203,7 +216,7 @@
           "Unlimited bandwidth",
           "Free SSL certificate",
           "Daily backups",
-          "Priority 24/7 support"
+          "Priority support"
         ]
       }
     }
@@ -212,51 +225,6 @@
     "eyebrow": "Payment methods",
     "title": "Pay the way you prefer",
     "subtitle": "Pay through Checkout.uz with Payme, Click, Humo, Uzcard and other banking apps, or by a direct transfer to a HUMO card."
-  },
-  "Testimonials": {
-    "eyebrow": "Testimonials",
-    "title": "Trusted by",
-    "titleHighlight": "great projects",
-    "subtitle": "From startups to established companies — here's what they say.",
-    "rating": "5 out of 5 stars",
-    "items": [
-      {
-        "name": "Jasurbek T.",
-        "role": "Backend developer",
-        "text": "Our Django project and PostgreSQL database live here. Response times dropped noticeably, and I set everything up in ISPmanager within minutes.",
-        "avatar": "jasurbek"
-      },
-      {
-        "name": "Malika K.",
-        "role": "Marketer",
-        "text": "Our clients' landing pages are hosted here. Pages open fast and ad conversions went up. And support answers even at night.",
-        "avatar": "malika"
-      },
-      {
-        "name": "Sardor M.",
-        "role": "Telegram bot developer",
-        "text": "Five of my aiogram bots run here around the clock. SSL for webhooks is free, and the setup was really easy.",
-        "avatar": "sardor"
-      },
-      {
-        "name": "Dilnoza R.",
-        "role": "Online store founder",
-        "text": "After moving from our previous host, our site started loading twice as fast. They even handled the migration for free.",
-        "avatar": "dilnoza"
-      },
-      {
-        "name": "Bekzod U.",
-        "role": "Full-stack developer",
-        "text": "I run my Laravel and Node.js projects on a single plan. The NVMe drives are genuinely fast and the prices are affordable.",
-        "avatar": "bekzod"
-      },
-      {
-        "name": "Nigora A.",
-        "role": "Head of a web studio",
-        "text": "We run more than 20 WordPress sites for our studio's clients here. Backups and free SSL — work without the worry.",
-        "avatar": "nigora"
-      }
-    ]
   },
   "FAQ": {
     "eyebrow": "FAQ",
@@ -278,16 +246,32 @@
       },
       {
         "q": "Can I change my plan later?",
-        "a": "Of course. You can upgrade or downgrade at any time from the control panel in just a few clicks."
+        "a": "Yes. Pick a bigger plan under “Plans” in your dashboard or write to support — we move your site and data to the new plan for you."
       },
       {
         "q": "Is the SSL certificate free?",
         "a": "Yes, SSL certificates are free for every domain and subdomain and renew automatically before they expire."
+      },
+      {
+        "q": "Where are the servers?",
+        "a": "Our servers are in a modern data centre in the Netherlands (Amsterdam): AMD EPYC processors, NVMe disks and a stable international uplink. Their health is monitored automatically around the clock."
+      },
+      {
+        "q": "Do you register domains?",
+        "a": "You can order .uz, .com, .net, .org and .io domains. Check availability and the yearly price in the search at the top of the page — the domain is ordered together with hosting."
+      },
+      {
+        "q": "Do you make backups?",
+        "a": "On Business, Premium and Ultimate, sites, databases and mail are backed up automatically every day and the last 7 days are kept. The Start plan has no automatic backups."
+      },
+      {
+        "q": "How do I get help?",
+        "a": "In the chat on this site (when an operator is online they answer right there), on Telegram @xosting_support, by phone +998 94 509 49 09 or at info@xosting.net."
       }
     ]
   },
   "CTA": {
-    "title": "Start Your Project With Us",
+    "title": "Start your project with us",
     "subtitle": "Sign up in minutes and launch your website on fast, secure servers.",
     "primary": "Get started now",
     "secondary": "Talk to an expert"
@@ -305,39 +289,84 @@
       "ssl": "SSL certificates",
       "migration": "Free migration",
       "pricing": "Pricing",
-      "testimonials": "Testimonials",
       "faq": "FAQ",
       "login": "Client area",
       "register": "Sign up",
       "supportChat": "Support chat",
-      "community": "Telegram group"
+      "community": "Telegram group",
+      "how": "How it works",
+      "terms": "Terms of service",
+      "privacy": "Privacy policy"
     },
     "supportLabel": "Support",
     "groupLabel": "Group",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
     "rights": "All rights reserved.",
-    "status": "All systems operational"
+    "legal": "Legal"
   },
   "Chat": {
     "open": "Open live chat",
     "close": "Close chat",
-    "title": "xosting support",
-    "online": "Online · usually replies in 2 minutes",
+    "title": "xosting.net support",
+    "online": "Online · we usually reply within minutes",
     "greeting": "Hello! 👋 Leave your question and our specialist will get back to you shortly.",
     "nameLabel": "Your name",
     "namePlaceholder": "Enter your name",
-    "phoneLabel": "Your phone number",
-    "nameError": "Please enter your name",
-    "phoneError": "Please enter the full phone number",
-    "start": "Start chat",
-    "privacy": "Your details are only used to contact you.",
+    "phoneLabel": "Phone number",
+    "nameError": "Enter your name",
+    "phoneError": "Enter the full phone number",
+    "start": "Send",
+    "privacy": "Your details are only used to get back to you.",
     "welcome": "Thanks, {name}! Type your question — an operator will reply in a few minutes.",
     "autoReply": "Message received ✅ An operator will reply here or call you at {phone} shortly.",
     "inputPlaceholder": "Type a message...",
     "send": "Send",
     "telegram": "Message us on Telegram",
     "you": "You",
-    "agent": "Operator"
+    "agent": "Operator",
+    "offline": "Offline now · leave a message",
+    "introOnline": "Hello! 👋 An operator is online. Write your name, phone and question — we'll answer right here.",
+    "introOffline": "Hello! 👋 No operator is online right now. Leave your question — we'll answer here or by phone during working hours.",
+    "messageLabel": "Your question",
+    "messagePlaceholder": "E.g. which plan suits a WordPress site?",
+    "messageError": "Write your question",
+    "privacyLink": "Privacy policy",
+    "delivered": "Your message reached the operator. The reply will appear here.",
+    "savedOffline": "Your message is saved. An operator will reply here once online, or call {phone}.",
+    "sendError": "Message not sent. Check your connection and try again.",
+    "retry": "Send again",
+    "rateLimited": "Too many attempts. Write a little later or reach us on Telegram.",
+    "closed": "This conversation was closed. Write again and an operator will reply.",
+    "newChat": "Start a new conversation",
+    "unread": "{count} new messages",
+    "sending": "Sending..."
+  },
+  "HowItWorks": {
+    "eyebrow": "Getting started",
+    "title": "Three steps",
+    "titleHighlight": "to a live site",
+    "subtitle": "No contracts, no waiting — all online, in a few minutes.",
+    "steps": [
+      {
+        "title": "Sign up",
+        "description": "Create an account with your email and a password in a minute. The plan and domain you picked are kept."
+      },
+      {
+        "title": "Top up your balance",
+        "description": "Through Checkout.uz — Payme, Click, Humo, Uzcard — or by a transfer to a HUMO card. Prices in UZS, no hidden fees."
+      },
+      {
+        "title": "Hosting opens by itself",
+        "description": "After payment your account is created within minutes; ISPmanager login details appear in your dashboard and inbox."
+      }
+    ],
+    "cta": "Choose a plan",
+    "help": "Got a question? Ask in the chat"
+  },
+  "Legal": {
+    "updated": "Last updated: {date}",
+    "back": "Back to home",
+    "contents": "Contents"
   }
 }

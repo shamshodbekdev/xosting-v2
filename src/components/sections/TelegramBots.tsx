@@ -60,7 +60,7 @@ export function TelegramBots() {
                     {t(`runtimes.${key}`)}
                     <Check className="h-4 w-4 text-emerald-400" aria-label={t("supported")} />
                   </div>
-                  <div className="truncate font-mono text-xs text-white/45 sm:text-[13px]">{libs}</div>
+                  <div className="truncate font-mono text-xs text-white/60 sm:text-[13px]">{libs}</div>
                 </div>
               </li>
             ))}

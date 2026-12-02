@@ -5,13 +5,13 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { CTA } from "@/components/sections/CTA";
 import { FAQ } from "@/components/sections/FAQ";
+import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
 import { Payments } from "@/components/sections/Payments";
 import { Pricing } from "@/components/sections/Pricing";
 import { TechStack } from "@/components/sections/TechStack";
 import { TelegramBots } from "@/components/sections/TelegramBots";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { TrustBar } from "@/components/sections/TrustBar";
 import { LiveChat } from "@/components/ui/LiveChat";
 import { htmlLang, localePath, routing } from "@/i18n/routing";
@@ -88,8 +88,8 @@ export default async function HomePage({ params }: PageProps) {
         <TechStack />
         <TelegramBots />
         <Pricing />
+        <HowItWorks />
         <Payments />
-        <Testimonials />
         <FAQ />
         <CTA />
       </main>

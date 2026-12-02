@@ -1,12 +1,12 @@
-import { Activity, HardDrive, Headset, ShieldCheck } from "lucide-react";
+import { Activity, HardDrive, MessagesSquare, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Reveal } from "../ui/Reveal";
 
 const ITEMS = [
-  { key: "uptime", icon: Activity },
-  { key: "support", icon: Headset },
+  { key: "monitoring", icon: Activity },
+  { key: "support", icon: MessagesSquare },
   { key: "nvme", icon: HardDrive },
-  { key: "ddos", icon: ShieldCheck },
+  { key: "isolation", icon: ShieldCheck },
 ] as const;
 
 export function TrustBar() {
@@ -32,7 +32,7 @@ export function TrustBar() {
                 </span>
                 <div>
                   <div className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{t(`${key}.value`)}</div>
-                  <div className="mt-0.5 text-sm text-white/50">{t(`${key}.label`)}</div>
+                  <div className="mt-0.5 text-sm text-white/65">{t(`${key}.label`)}</div>
                 </div>
               </li>
             ))}

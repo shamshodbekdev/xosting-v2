@@ -1,10 +1,10 @@
 {
   "Metadata": {
     "title": "xosting.net — Tezkor va ishonchli hosting O'zbekistonda",
-    "description": "NVMe SSD serverlar, bepul SSL, DDoS himoya va 24/7 texnik yordam. Saytingizni bir necha daqiqada ishga tushiring.",
+    "description": "NVMe SSD, bepul SSL, ISPmanager 6 paneli va CloudLinux izolyatsiyasi bilan hosting. Saytingizni bir necha daqiqada ishga tushiring. Tariflar oyiga 12 000 so'mdan.",
     "keywords": "hosting, xosting, veb hosting, domen, NVMe hosting, SSL, O'zbekiston hosting, sayt joylashtirish",
     "ogTitle": "xosting.net — Saytingiz uchun chaqmoqdek tez hosting",
-    "ogDescription": "99.99% uptime, NVMe SSD, DDoS himoya va 24/7 yordam. Tariflar oyiga 12 000 so'mdan."
+    "ogDescription": "NVMe SSD, bepul SSL, ISPmanager 6 va CloudLinux. Checkout.uz yoki HUMO orqali to'lov. Tariflar oyiga 12 000 so'mdan."
   },
   "Common": {
     "skip": "Asosiy kontentga o'tish",
@@ -15,20 +15,20 @@
     "features": "Imkoniyatlar",
     "pricing": "Narxlar",
     "payments": "To'lov",
-    "testimonials": "Mijozlar",
     "faq": "Savollar",
     "login": "Kirish",
     "start": "Boshlash",
     "openMenu": "Menyuni ochish",
     "closeMenu": "Menyuni yopish",
     "language": "Tilni tanlash",
-    "home": "Bosh sahifa"
+    "home": "Bosh sahifa",
+    "how": "Qanday ishlaydi"
   },
   "Hero": {
-    "badge": "Yangi: NVMe Gen4 serverlar",
+    "badge": "ISPmanager 6 + CloudLinux · bepul SSL",
     "title": "Saytingiz uchun",
     "titleHighlight": "chaqmoqdek tez hosting",
-    "subtitle": "NVMe SSD, bepul SSL va DDoS himoyasi bilan ishonchli infratuzilma. Loyihangizni bir necha daqiqada ishga tushiring — qolganini biz o'z zimmamizga olamiz.",
+    "subtitle": "NVMe SSD disklar, bepul SSL va har bir saytni alohida himoyalaydigan CloudLinux. Saytingizni bir necha daqiqada ishga tushiring — qolganini biz o'z zimmamizga olamiz.",
     "searchLabel": "Domen qidirish",
     "searchPlaceholder": "Domen nomini kiriting, masalan: mening-saytim",
     "searchButton": "Qidirish",
@@ -42,58 +42,71 @@
       "setup": "Bir zumda ishga tushirish"
     },
     "panel": {
-      "status": "Barcha tizimlar ishlamoqda",
+      "status": "Hisob faol",
       "alt": "isp.xosting.net — ISPmanager 6 boshqaruv paneli: saytlar, ma'lumotlar bazalari, pochta va server resurslari"
+    },
+    "badgeTag": "Yangi",
+    "domain": {
+      "checking": "Tekshirilmoqda...",
+      "available": "{domain} bo'sh!",
+      "taken": "{domain} band",
+      "unknown": "{domain} holatini hozir aniqlab bo'lmadi",
+      "perYear": "{price} so'm / yil",
+      "order": "Band qilish",
+      "others": "Boshqa zonalar",
+      "error": "Tekshirib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
+      "unsupported": "Bu zona sotilmaydi. Mavjud zonalar: {zones}",
+      "withHosting": "Hosting bilan birga buyurtma qilinadi"
     }
   },
   "Trust": {
-    "label": "Ishonchli infratuzilma",
-    "uptime": {
-      "value": "99.99%",
-      "label": "Uptime kafolati"
-    },
+    "label": "Biz haqimizda raqamlarda",
     "support": {
-      "value": "24/7",
-      "label": "Texnik yordam"
+      "value": "Live chat",
+      "label": "va Telegram orqali yordam"
     },
     "nvme": {
       "value": "NVMe SSD",
-      "label": "Ultra tez disklar"
+      "label": "Tezkor disklar"
     },
-    "ddos": {
-      "value": "DDoS",
-      "label": "Hujumlardan himoya"
+    "monitoring": {
+      "value": "24/7",
+      "label": "Server monitoringi"
+    },
+    "isolation": {
+      "value": "CloudLinux",
+      "label": "Har bir sayt izolyatsiyada"
     }
   },
   "Features": {
     "eyebrow": "Imkoniyatlar",
     "title": "Hammasi bitta joyda.",
     "titleHighlight": "Hech qanday murosasiz.",
-    "subtitle": "Tezlik, xavfsizlik va qulaylik — zamonaviy loyiha uchun zarur bo'lgan barcha narsa har bir tarifga kiritilgan.",
+    "subtitle": "Tezlik, xavfsizlik va qulaylik — zamonaviy sayt uchun zarur bo'lgan narsalar tariflarga kiritilgan.",
     "items": {
       "speed": {
         "title": "NVMe SSD tezligi",
-        "description": "Oddiy SSD'dan 10 baravargacha tez disklar. Sahifalar ko'z ochib yumguncha yuklanadi."
+        "description": "NVMe disklar, nginx va PHP 8 (LSAPI) — sahifalar va ma'lumotlar bazasi tez ishlaydi."
       },
       "security": {
-        "title": "Bepul SSL va DDoS himoya",
-        "description": "Har bir domen uchun avtomatik SSL sertifikat va ko'p bosqichli hujumlardan himoya."
+        "title": "Bepul SSL va himoya",
+        "description": "Har bir domen uchun avtomatik Let's Encrypt SSL, CageFS izolyatsiyasi va parol tanlash hujumlaridan himoya."
       },
       "backup": {
-        "title": "Avtomatik zaxira nusxalar",
-        "description": "Ma'lumotlaringiz har kuni zaxiralanadi. Bir tugma bilan istalgan nuqtaga qayting."
+        "title": "Kunlik zaxira nusxalar",
+        "description": "Business tarifidan boshlab saytlar, bazalar va pochta har kuni zaxiralanadi; kerak bo'lsa tiklab beramiz."
       },
       "location": {
-        "title": "Mahalliy past ping",
-        "description": "O'zbekistondagi foydalanuvchilar uchun minimal kechikish va barqaror ulanish."
+        "title": "Ishonchli data-markaz",
+        "description": "Amsterdamdagi zamonaviy data-markaz, AMD EPYC protsessorlar va kecha-kunduz avtomatik monitoring."
       },
       "panel": {
-        "title": "Qulay boshqaruv paneli",
-        "description": "Domenlar, pochta, ma'lumotlar bazalari va fayllarni bitta intuitiv paneldan boshqaring."
+        "title": "ISPmanager 6 paneli",
+        "description": "Saytlar, domenlar, pochta, ma'lumotlar bazalari va fayllarni bitta qulay paneldan boshqaring."
       },
       "migration": {
         "title": "Bepul ko'chirish",
-        "description": "Saytingizni boshqa hostingdan bepul va uzilishlarsiz ko'chirib beramiz."
+        "description": "Saytingizni boshqa hostingdan bepul ko'chirib beramiz — fayllar, baza va pochta bilan birga."
       }
     }
   },
@@ -124,7 +137,7 @@
     },
     "supported": "To'liq qo'llab-quvvatlanadi",
     "perks": {
-      "uptime": "Kecha-kunduz uzluksiz ishlash, 99.99% uptime",
+      "uptime": "Kecha-kunduz uzluksiz ishlash va monitoring",
       "webhook": "Webhook uchun bepul SSL sertifikat",
       "panel": "Python va Node.js ilovalarini ISPmanager panelidan boshqarish",
       "support": "Botni ishga tushirishda texnik yordam"
@@ -203,7 +216,7 @@
           "Cheksiz trafik",
           "Bepul SSL sertifikat",
           "Kunlik zaxira nusxa",
-          "Ustuvor 24/7 yordam"
+          "Ustuvor yordam"
         ]
       }
     }
@@ -212,51 +225,6 @@
     "eyebrow": "To'lov tizimlari",
     "title": "O'zingizga qulay usulda to'lang",
     "subtitle": "Checkout.uz orqali Payme, Click, Humo, Uzcard va boshqa bank ilovalari bilan yoki HUMO kartaga to'g'ridan-to'g'ri o'tkazma orqali to'lang."
-  },
-  "Testimonials": {
-    "eyebrow": "Mijozlar fikri",
-    "title": "Bizga ishonch bildirgan",
-    "titleHighlight": "loyihalar",
-    "subtitle": "Startaplardan tortib yirik kompaniyalargacha — ular nima deydi.",
-    "rating": "5 yulduzdan 5",
-    "items": [
-      {
-        "name": "Jasurbek T.",
-        "role": "Backend dasturchi",
-        "text": "Django loyihamiz va PostgreSQL bazamiz shu yerda. Javob vaqti sezilarli qisqardi, ISPmanager panelida hammasini bir necha daqiqada sozladim.",
-        "avatar": "jasurbek"
-      },
-      {
-        "name": "Malika K.",
-        "role": "Marketolog",
-        "text": "Mijozlarimizning landing sahifalari shu yerda joylashgan. Sahifalar tez ochiladi, reklama konversiyasi ham oshdi. Yordam xizmati esa tunda ham javob beradi.",
-        "avatar": "malika"
-      },
-      {
-        "name": "Sardor M.",
-        "role": "Telegram bot dasturchisi",
-        "text": "aiogram'da yozilgan 5 ta botim shu yerda kecha-kunduz ishlaydi. Webhook uchun SSL bepul, sozlash esa juda oson bo'ldi.",
-        "avatar": "sardor"
-      },
-      {
-        "name": "Dilnoza R.",
-        "role": "Internet-do'kon asoschisi",
-        "text": "Boshqa hostingdan ko'chib o'tganimizdan keyin sayt ikki baravar tez yuklana boshladi. Ko'chirishni ham o'zlari bepul qilib berishdi.",
-        "avatar": "dilnoza"
-      },
-      {
-        "name": "Bekzod U.",
-        "role": "Full-stack dasturchi",
-        "text": "Laravel va Node.js loyihalarimni bitta tarifda ishlataman. NVMe disklar haqiqatan tez, narxlar esa hamyonbop.",
-        "avatar": "bekzod"
-      },
-      {
-        "name": "Nigora A.",
-        "role": "Veb-studiya rahbari",
-        "text": "Studiyamiz mijozlari uchun 20 dan ortiq WordPress saytni shu yerda yuritamiz. Zaxira nusxalar va bepul SSL — tashvishsiz ish.",
-        "avatar": "nigora"
-      }
-    ]
   },
   "FAQ": {
     "eyebrow": "Savol-javoblar",
@@ -278,16 +246,32 @@
       },
       {
         "q": "Tarifni keyinroq o'zgartirsam bo'ladimi?",
-        "a": "Albatta. Tarifni istalgan vaqtda yuqoriroq yoki pastroq tarifga boshqaruv paneli orqali bir necha bosishda o'zgartirishingiz mumkin."
+        "a": "Ha. Kabinetdagi «Tariflar» bo'limidan yuqoriroq tarifni tanlang yoki yordam xizmatiga yozing — saytingiz va ma'lumotlaringizni yangi tarifga o'zimiz o'tkazib beramiz."
       },
       {
         "q": "SSL sertifikat bepulmi?",
         "a": "Ha, har bir domen va subdomen uchun SSL sertifikat bepul beriladi va muddati tugashidan oldin avtomatik yangilanadi."
+      },
+      {
+        "q": "Serverlar qayerda joylashgan?",
+        "a": "Serverlarimiz Niderlandiyadagi (Amsterdam) zamonaviy data-markazda: AMD EPYC protsessorlar, NVMe disklar va barqaror xalqaro kanal. Ularning holati kecha-kunduz avtomatik kuzatib boriladi."
+      },
+      {
+        "q": "Domenni ham ro'yxatdan o'tkazasizmi?",
+        "a": ".uz, .com, .net, .org va .io domenlarini buyurtma qilishingiz mumkin. Bo'sh-bandligini va yillik narxini sahifa boshidagi qidiruvda tekshiring — domen hosting bilan birga rasmiylashtiriladi."
+      },
+      {
+        "q": "Zaxira nusxa olinadimi?",
+        "a": "Business, Premium va Ultimate tariflarida saytlar, ma'lumotlar bazalari va pochta har kuni avtomatik zaxiralanadi, oxirgi 7 kunlik nusxa saqlanadi. Start tarifida avtomatik zaxira yo'q."
+      },
+      {
+        "q": "Qanday yordam olaman?",
+        "a": "Saytdagi onlayn chat orqali (operator onlayn bo'lsa, shu yerning o'zida javob beradi), Telegram @xosting_support, +998 94 509 49 09 telefoni yoki info@xosting.net orqali."
       }
     ]
   },
   "CTA": {
-    "title": "Loyihangizni Biz Bilan Boshlang",
+    "title": "Loyihangizni biz bilan boshlang",
     "subtitle": "Bir necha daqiqada ro'yxatdan o'ting va saytingizni tezkor, xavfsiz serverlarda ishga tushiring.",
     "primary": "Hoziroq boshlash",
     "secondary": "Mutaxassis bilan bog'lanish"
@@ -305,32 +289,34 @@
       "ssl": "SSL sertifikatlar",
       "migration": "Bepul ko'chirish",
       "pricing": "Narxlar",
-      "testimonials": "Mijozlar fikri",
       "faq": "Savol-javoblar",
       "login": "Shaxsiy kabinet",
       "register": "Ro'yxatdan o'tish",
       "supportChat": "Yordam chati",
-      "community": "Telegram guruh"
+      "community": "Telegram guruh",
+      "how": "Qanday ishlaydi",
+      "terms": "Foydalanish shartlari",
+      "privacy": "Maxfiylik siyosati"
     },
     "supportLabel": "Yordam",
     "groupLabel": "Guruh",
     "phoneLabel": "Telefon",
     "emailLabel": "Email",
     "rights": "Barcha huquqlar himoyalangan.",
-    "status": "Barcha tizimlar ishlamoqda"
+    "legal": "Huquqiy"
   },
   "Chat": {
     "open": "Onlayn chatni ochish",
     "close": "Chatni yopish",
-    "title": "xosting yordam",
-    "online": "Onlayn · odatda 2 daqiqada javob beradi",
+    "title": "xosting.net yordam",
+    "online": "Onlayn · odatda bir necha daqiqada javob beramiz",
     "greeting": "Assalomu alaykum! 👋 Savolingizni qoldiring, mutaxassisimiz tez orada bog'lanadi.",
     "nameLabel": "Ismingiz",
     "namePlaceholder": "Ismingizni kiriting",
     "phoneLabel": "Telefon raqamingiz",
     "nameError": "Ismingizni kiriting",
     "phoneError": "Telefon raqamini to'liq kiriting",
-    "start": "Suhbatni boshlash",
+    "start": "Yuborish",
     "privacy": "Ma'lumotlaringiz faqat siz bilan bog'lanish uchun ishlatiladi.",
     "welcome": "Rahmat, {name}! Savolingizni yozing — operator bir necha daqiqada javob beradi.",
     "autoReply": "Xabaringiz qabul qilindi ✅ Operator tez orada shu yerda yoki {phone} raqami orqali bog'lanadi.",
@@ -338,6 +324,49 @@
     "send": "Yuborish",
     "telegram": "Telegram orqali yozish",
     "you": "Siz",
-    "agent": "Operator"
+    "agent": "Operator",
+    "offline": "Hozir oflayn · xabaringizni qoldiring",
+    "introOnline": "Assalomu alaykum! 👋 Operator onlayn. Ismingiz, telefoningiz va savolingizni yozing — shu yerda javob beramiz.",
+    "introOffline": "Assalomu alaykum! 👋 Hozir operator yo'q. Savolingizni qoldiring — ish vaqtida shu yerda yoki telefon orqali javob beramiz.",
+    "messageLabel": "Savolingiz",
+    "messagePlaceholder": "Masalan: WordPress sayt uchun qaysi tarif mos?",
+    "messageError": "Savolingizni yozing",
+    "privacyLink": "Maxfiylik siyosati",
+    "delivered": "Xabaringiz operatorga yetkazildi. Javob shu yerda paydo bo'ladi.",
+    "savedOffline": "Xabaringiz saqlandi. Operator onlayn bo'lgach shu yerda javob beradi yoki {phone} raqamiga qo'ng'iroq qiladi.",
+    "sendError": "Xabar yuborilmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    "retry": "Qayta yuborish",
+    "rateLimited": "Juda ko'p urinish. Birozdan so'ng qayta yozing yoki Telegram orqali bog'laning.",
+    "closed": "Suhbat yakunlangan. Yangi xabar yozsangiz, operator yana javob beradi.",
+    "newChat": "Yangi suhbat boshlash",
+    "unread": "{count} ta yangi xabar",
+    "sending": "Yuborilmoqda..."
+  },
+  "HowItWorks": {
+    "eyebrow": "Qanday boshlanadi",
+    "title": "Uch qadamda",
+    "titleHighlight": "saytingiz ishlaydi",
+    "subtitle": "Hech qanday shartnoma va kutish yo'q — hammasi onlayn, bir necha daqiqada.",
+    "steps": [
+      {
+        "title": "Ro'yxatdan o'ting",
+        "description": "Email va parol bilan bir daqiqada hisob oching. Tanlagan tarif va domeningiz saqlanib qoladi."
+      },
+      {
+        "title": "Balansni to'ldiring",
+        "description": "Checkout.uz orqali Payme, Click, Humo, Uzcard yoki HUMO kartaga o'tkazma bilan. Narxlar so'mda, yashirin to'lovlarsiz."
+      },
+      {
+        "title": "Hosting avtomatik ochiladi",
+        "description": "To'lovdan so'ng hisobingiz bir necha daqiqada yaratiladi, ISPmanager paneli kirish ma'lumotlari kabinetingizda va pochtangizda bo'ladi."
+      }
+    ],
+    "cta": "Tarifni tanlash",
+    "help": "Savolingiz bormi? Chatda yozing"
+  },
+  "Legal": {
+    "updated": "Oxirgi yangilanish: {date}",
+    "back": "Bosh sahifaga qaytish",
+    "contents": "Mundarija"
   }
 }
