@@ -6,6 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { htmlLang, localePath, locales, ogLocale, routing } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
+import { Analytics } from "@/components/analytics/Analytics";
 import "../globals.css";
 
 const inter = Inter({
@@ -102,6 +103,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <body className="min-h-dvh bg-ink-950 antialiased">
         <NextIntlClientProvider messages={pick(await getMessages(), CLIENT_NAMESPACES)}>
           <MotionProvider>{children}</MotionProvider>
+          <Analytics site="landing" />
         </NextIntlClientProvider>
       </body>
     </html>
