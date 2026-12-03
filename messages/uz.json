@@ -168,7 +168,7 @@
         "features": [
           "1 ta sayt",
           "5 GB NVMe SSD",
-          "10% CPU · 256 MB RAM",
+          "50% CPU · 512 MB RAM",
           "1 ta pochta qutisi",
           "1 ta MySQL baza",
           "100 000 ta fayl (inode)",
@@ -181,7 +181,7 @@
         "features": [
           "5 ta sayt",
           "15 GB NVMe SSD",
-          "25% CPU · 512 MB RAM",
+          "100% CPU · 1 GB RAM",
           "10 ta pochta qutisi",
           "5 ta MySQL baza",
           "250 000 ta fayl (inode)",
@@ -195,7 +195,7 @@
         "features": [
           "20 ta sayt",
           "40 GB NVMe SSD",
-          "50% CPU · 1 GB RAM",
+          "150% CPU · 2 GB RAM",
           "50 ta pochta qutisi",
           "20 ta MySQL baza",
           "500 000 ta fayl (inode)",
@@ -209,7 +209,7 @@
         "features": [
           "Cheksiz saytlar",
           "100 GB NVMe SSD",
-          "75% CPU · 2 GB RAM",
+          "200% CPU · 3 GB RAM",
           "Cheksiz pochta qutilari",
           "Cheksiz MySQL bazalar",
           "1 000 000 ta fayl (inode)",
