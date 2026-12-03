@@ -166,12 +166,12 @@
       "start": {
         "description": "Shaxsiy sayt va blog uchun ideal boshlanish.",
         "features": [
-          "1 ta sayt",
-          "5 GB NVMe SSD",
-          "50% CPU · 512 MB RAM",
-          "1 ta pochta qutisi",
-          "1 ta MySQL baza",
-          "100 000 ta fayl (inode)",
+          "3 ta sayt",
+          "10 GB NVMe SSD",
+          "75% CPU · 768 MB RAM",
+          "5 ta pochta qutisi",
+          "3 ta MySQL baza",
+          "150 000 ta fayl (inode)",
           "Cheksiz trafik",
           "Bepul SSL sertifikat"
         ]
@@ -179,12 +179,12 @@
       "business": {
         "description": "Kichik biznes va internet-do'konlar uchun.",
         "features": [
-          "5 ta sayt",
-          "15 GB NVMe SSD",
-          "100% CPU · 1 GB RAM",
-          "10 ta pochta qutisi",
-          "5 ta MySQL baza",
-          "250 000 ta fayl (inode)",
+          "10 ta sayt",
+          "25 GB NVMe SSD",
+          "125% CPU · 1,5 GB RAM",
+          "25 ta pochta qutisi",
+          "10 ta MySQL baza",
+          "300 000 ta fayl (inode)",
           "Cheksiz trafik",
           "Bepul SSL sertifikat",
           "Kunlik zaxira nusxa"
@@ -193,12 +193,12 @@
       "premium": {
         "description": "Yuqori tashrifli loyihalar uchun kuchli resurslar.",
         "features": [
-          "20 ta sayt",
-          "40 GB NVMe SSD",
-          "150% CPU · 2 GB RAM",
-          "50 ta pochta qutisi",
-          "20 ta MySQL baza",
-          "500 000 ta fayl (inode)",
+          "30 ta sayt",
+          "60 GB NVMe SSD",
+          "175% CPU · 2,5 GB RAM",
+          "100 ta pochta qutisi",
+          "30 ta MySQL baza",
+          "600 000 ta fayl (inode)",
           "Cheksiz trafik",
           "Bepul SSL sertifikat",
           "Kunlik zaxira nusxa"
@@ -208,11 +208,11 @@
         "description": "Maksimal quvvat va ustuvor yordam.",
         "features": [
           "Cheksiz saytlar",
-          "100 GB NVMe SSD",
-          "200% CPU · 3 GB RAM",
+          "150 GB NVMe SSD",
+          "250% CPU · 4 GB RAM",
           "Cheksiz pochta qutilari",
           "Cheksiz MySQL bazalar",
-          "1 000 000 ta fayl (inode)",
+          "1 200 000 ta fayl (inode)",
           "Cheksiz trafik",
           "Bepul SSL sertifikat",
           "Kunlik zaxira nusxa",
