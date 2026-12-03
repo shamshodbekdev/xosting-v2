@@ -167,7 +167,9 @@ export function BotCodeWindow({ reply, tabsLabel, status }: { reply: string; tab
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.25 }}
-            className="scrollbar-none min-h-[17rem] overflow-x-auto px-5 pb-12 pt-3 sm:pb-28 font-mono text-[12px] leading-[1.75] text-white/80 sm:text-[13px]"
+            // kod gorizontal aylanadi: klaviatura bilan ham aylantirsa bo'lsin
+            tabIndex={0}
+            className="scrollbar-none min-h-[17rem] overflow-x-auto rounded-b-2xl px-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-400/60 pb-12 pt-3 sm:pb-28 font-mono text-[12px] leading-[1.75] text-white/80 sm:text-[13px]"
           >
             <code>{highlight(snippet.code(reply))}</code>
           </motion.pre>
