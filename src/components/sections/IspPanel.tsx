@@ -1,287 +1,176 @@
 "use client";
 
-import type { ReactNode } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  Archive,
-  ChevronDown,
-  ChevronRight,
-  Clock,
-  Database,
-  FolderOpen,
-  Globe,
-  Lock,
-  Mail,
-  MoreVertical,
-  Network,
-  PieChart,
-  Search,
-  Settings,
-  ShieldCheck,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { Lock, RotateCw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { SITE } from "@/lib/site";
-import { cn } from "@/lib/utils";
-import { BrandMark } from "../icons/BrandMark";
 
 /**
- * ISPmanager 6 is only shipped in English and Russian, so the panel UI mirrors
- * the real product: Russian for the ru locale, English everywhere else.
+ * Real screenshots of the ISPmanager 6 customer panel on isp.xosting.net (a demo
+ * account with one site): the desktop layout in a browser window, the mobile
+ * layout in a phone. ISPmanager only ships English and Russian, so the ru locale
+ * shows the Russian panel and every other locale the English one.
+ *
+ *  - below md: the phone alone (what a visitor on a phone gets in the panel)
+ *  - md and up: the browser window; from lg the phone stands in front of it
  */
-const UI = {
-  en: {
-    home: "Home",
-    nav: ["Dashboard", "Sites", "WordPress", "Databases", "Mail", "SSL certificates", "DNS management", "Backup copies", "File manager", "CRON jobs"],
-    tiles: ["Create a site", "Create a WordPress site", "Open phpMyAdmin", "Create database", "Create mailbox", "Create a DNS domain"],
-    resources: "Server resources",
-    software: "Server software",
-    system: "System information",
-    collapsed: ["Access log", "Background tasks", "Active sessions"],
-    disk: "Disk",
-    os: "OS",
-    version: "Version",
-    uptime: "Uptime",
-    days: "48 days",
-  },
-  ru: {
-    home: "Главная",
-    nav: ["Панель", "Сайты", "WordPress", "Базы данных", "Почта", "SSL-сертификаты", "Управление DNS", "Резервные копии", "Менеджер файлов", "CRON-задания"],
-    tiles: ["Создать сайт", "Создать сайт WordPress", "Открыть phpMyAdmin", "Создать базу данных", "Создать почтовый ящик", "Создать DNS-домен"],
-    resources: "Ресурсы сервера",
-    software: "Программное обеспечение",
-    system: "Информация о системе",
-    collapsed: ["Журнал посещений", "Фоновые задачи", "Активные сеансы"],
-    disk: "Диск",
-    os: "ОС",
-    version: "Версия",
-    uptime: "Время работы",
-    days: "48 дней",
-  },
+const SHOTS = {
+  desktop: { width: 2880, height: 1800 },
+  mobile: { width: 780, height: 1688 },
 } as const;
 
-type NavIcon = LucideIcon | "wordpress";
-const NAV_ICONS: NavIcon[] = [PieChart, Globe, "wordpress", Database, Mail, Lock, Network, Archive, FolderOpen, Clock];
-const TILE_ICONS: NavIcon[] = [Globe, "wordpress", Database, Database, Mail, Network];
-const SECTION_BREAKS = new Set([3, 7]); // divider lines between nav groups, as in the real sidebar
-
-const SOFTWARE = [
-  { name: "Nginx", version: "1.26" },
-  { name: "PHP", version: "8.3" },
-  { name: "MySQL", version: "8.0" },
-  { name: "PostgreSQL", version: "16" },
-  { name: "Node.js", version: "20 LTS" },
-  { name: "Python", version: "3.12" },
-];
-
+const PANEL_BG = "#edf2fc"; // ISPmanager page background, sampled from the screenshots
 const ease = [0.16, 1, 0.3, 1] as const;
-
-function Glyph({ icon, className }: { icon: NavIcon; className?: string }) {
-  if (icon === "wordpress") return <BrandMark slug="wordpress" tone="current" className={className} />;
-  const Icon = icon;
-  return <Icon className={className} strokeWidth={1.6} aria-hidden="true" />;
-}
 
 export function IspPanel() {
   const t = useTranslations("Hero.panel");
-  const ui = UI[useLocale() === "ru" ? "ru" : "en"];
+  const lang = useLocale() === "ru" ? "ru" : "en";
 
   return (
-    <figure className="gradient-border relative overflow-hidden rounded-[20px] bg-ink-900/80 shadow-[0_40px_120px_-30px_rgb(37_99_235/0.45)] backdrop-blur-xl sm:rounded-[28px]">
-      {/* Browser chrome */}
-      <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3 sm:px-5">
-        <div className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
-        </div>
-        <div className="mx-auto flex min-w-0 items-center gap-1.5 rounded-md bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-white/55">
-          <Lock className="h-3 w-3 shrink-0 text-emerald-400" aria-hidden="true" />
-          <span className="truncate">{SITE.panelHost}</span>
-        </div>
-        <div className="hidden items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300 md:flex">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-emerald-400" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          </span>
-          {t("status")}
-        </div>
-      </div>
-
-      {SITE.panelScreenshot ? (
+    <figure className="relative">
+      {/* Desktop: browser window */}
+      <div className="gradient-border relative hidden overflow-hidden rounded-[28px] bg-ink-900/80 shadow-[0_40px_120px_-30px_rgb(37_99_235/0.45)] backdrop-blur-xl md:block">
+        <BrowserBar status={t("status")} />
         <Image
-          src={SITE.panelScreenshot.src}
-          width={SITE.panelScreenshot.width}
-          height={SITE.panelScreenshot.height}
+          src={`/panel/desktop-${lang}.webp`}
+          width={SHOTS.desktop.width}
+          height={SHOTS.desktop.height}
           alt={t("alt")}
           priority
           sizes="(min-width: 1024px) 1024px, 100vw"
           className="h-auto w-full"
         />
-      ) : (
-        <PanelReplica ui={ui} />
-      )}
+      </div>
+
+      {/* Phone: on its own below md, in front of the browser from lg */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.9, duration: 1, ease }}
+        className="mx-auto w-[min(78vw,300px)] md:hidden lg:absolute lg:-bottom-12 lg:-right-4 lg:mx-0 lg:block lg:w-[210px] xl:-right-14 xl:w-[230px]"
+      >
+        <Phone lang={lang} alt={t("alt")} />
+      </motion.div>
 
       <figcaption className="sr-only">{t("alt")}</figcaption>
     </figure>
   );
 }
 
-function PanelReplica({ ui }: { ui: (typeof UI)[keyof typeof UI] }) {
+function BrowserBar({ status }: { status: string }) {
   return (
-    <div aria-hidden="true" className="flex bg-[#eef1f8] text-left text-[#1f2937] antialiased">
-      {/* Sidebar */}
-      <aside className="hidden w-48 shrink-0 flex-col px-3 py-4 md:flex lg:w-52">
-        <div className="flex items-center gap-1 px-1.5 text-[19px] font-semibold tracking-tight text-[#1a1f36]">
-          <span className="text-[#4f6bed]">{"//"}</span>ispmanager
-        </div>
-        <div className="mt-4 flex gap-2 px-1">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d5dbea] bg-white/60">
-            <Search className="h-3.5 w-3.5 text-[#4b5563]" />
-          </span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#e2e7f3]">
-            <Wrench className="h-3.5 w-3.5 text-[#4b5563]" />
-          </span>
-        </div>
-        <ul className="mt-4 flex flex-col text-[12.5px]">
-          {ui.nav.map((label, i) => (
-            <li key={label}>
-              {SECTION_BREAKS.has(i) && <div className="my-1.5 h-px bg-[#dde2ee]" />}
-              <div
-                className={cn(
-                  "flex items-center gap-2.5 rounded-lg px-2 py-[7px]",
-                  i === 0 ? "bg-white font-medium shadow-sm shadow-[#c9d1e6]/50" : "text-[#374151]",
-                )}
-              >
-                <Glyph icon={NAV_ICONS[i]} className="h-[15px] w-[15px] shrink-0 text-[#4b5563]" />
-                <span className="truncate">{label}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </aside>
-
-      {/* Main */}
-      <div className="min-w-0 flex-1 p-2.5 sm:p-4 md:pl-1">
-        <div className="mb-2 flex">
-          <span className="flex h-7 items-center rounded-t-lg bg-white px-3">
-            <PieChart className="h-3.5 w-3.5 text-[#4b5563]" strokeWidth={1.6} />
-          </span>
-        </div>
-        <div className="flex items-center justify-between rounded-xl rounded-tl-none bg-white px-4 py-3 sm:px-5 sm:py-4">
-          <span className="text-lg font-medium text-[#111827] sm:text-xl">{ui.home}</span>
-          <span className="flex items-center gap-3 text-[#4b5563]">
-            <Settings className="h-4 w-4" strokeWidth={1.6} />
-            <MoreVertical className="h-4 w-4" strokeWidth={1.6} />
-          </span>
-        </div>
-
-        {/* Quick actions */}
-        <div className="relative mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          {ui.tiles.map((label, i) => (
-            <motion.div
-              key={label}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 + i * 0.06, duration: 0.5, ease }}
-              className={cn(
-                "flex h-[76px] flex-col justify-between rounded-xl bg-white p-3 text-[12px] leading-snug sm:h-[88px]",
-                i >= 4 && "hidden sm:flex",
-              )}
-            >
-              <span className="line-clamp-2">{label}</span>
-              <Glyph icon={TILE_ICONS[i]} className="h-4 w-4 self-end text-[#374151]" />
-            </motion.div>
-          ))}
-          <span className="absolute -right-1 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow lg:flex">
-            <ChevronRight className="h-3.5 w-3.5 text-[#4b5563]" />
-          </span>
-        </div>
-
-        {/* Info blocks */}
-        <div className="mt-2.5 grid gap-2.5 md:grid-cols-3">
-          <Widget title={ui.resources}>
-            <Meter label="CPU" value={12} delay={1.2} />
-            <Meter label="RAM" value={34} delay={1.3} />
-            <Meter label={ui.disk} value={21} delay={1.4} />
-          </Widget>
-
-          <Widget title={ui.software} className="hidden sm:block">
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11.5px]">
-              {SOFTWARE.map((s) => (
-                <li key={s.name} className="flex items-center justify-between gap-2">
-                  <span className="truncate text-[#374151]">{s.name}</span>
-                  <span className="shrink-0 font-mono text-[10.5px] text-[#6b7280]">{s.version}</span>
-                </li>
-              ))}
-            </ul>
-          </Widget>
-
-          <Widget title={ui.system} className="hidden md:block">
-            <dl className="grid gap-1.5 text-[11.5px]">
-              {[
-                [ui.os, "AlmaLinux 9"],
-                [ui.version, "ispmanager 6"],
-                [ui.uptime, ui.days],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-2">
-                  <dt className="text-[#6b7280]">{k}</dt>
-                  <dd className="truncate font-medium text-[#374151]">{v}</dd>
-                </div>
-              ))}
-              <div className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-emerald-600">
-                <ShieldCheck className="h-3.5 w-3.5" /> SSL · Let&apos;s Encrypt
-              </div>
-            </dl>
-          </Widget>
-
-          {ui.collapsed.map((label, i) => (
-            <div
-              key={label}
-              className={cn(
-                "flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-[13px] font-medium text-[#111827]",
-                i > 0 && "hidden md:flex",
-              )}
-            >
-              <ChevronDown className="h-3.5 w-3.5 -rotate-90 text-[#6b7280]" />
-              {label}
-            </div>
-          ))}
-        </div>
+    <div className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-3">
+      <div className="flex gap-1.5" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
+      </div>
+      <div className="mx-auto flex min-w-0 items-center gap-1.5 rounded-md bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-white/55">
+        <Lock className="h-3 w-3 shrink-0 text-emerald-400" aria-hidden="true" />
+        <span className="truncate">
+          {SITE.panelHost}
+          <span className="text-white/30">:1500/ispmgr</span>
+        </span>
+      </div>
+      <div className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
+        <span className="relative flex h-1.5 w-1.5">
+          <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-emerald-400" />
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        </span>
+        {status}
       </div>
     </div>
   );
 }
 
-function Widget({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
+/**
+ * A modern phone drawn in CSS, sized by its width: every inner measure is in cqw
+ * (percent of the phone's width), so it looks the same at 210 px and at 300 px.
+ * The screen is 390 x 844 (an iPhone's CSS viewport): status bar, the panel as
+ * Safari shows it, and Safari's address bar at the bottom.
+ */
+function Phone({ lang, alt }: { lang: "en" | "ru"; alt: string }) {
   return (
-    <div className={cn("rounded-xl bg-white p-4", className)}>
-      <div className="mb-3 flex items-center gap-2 text-[13px] font-medium text-[#111827]">
-        <ChevronDown className="h-3.5 w-3.5 text-[#6b7280]" />
-        {title}
+    // the outer box is the size container, so cqw below resolves against the phone's width
+    <div style={{ containerType: "inline-size" }}>
+    <div className="relative rounded-[16cqw] bg-[#0b0d12] p-[3.2cqw] shadow-[0_50px_100px_-30px_rgb(0_0_0/0.8),0_30px_80px_-40px_rgb(37_99_235/0.6)] ring-1 ring-white/15">
+      {/* side buttons */}
+      <span aria-hidden="true" className="absolute -left-[1.1cqw] top-[22%] h-[9%] w-[1.1cqw] rounded-l bg-[#1d212b]" />
+      <span aria-hidden="true" className="absolute -left-[1.1cqw] top-[33%] h-[9%] w-[1.1cqw] rounded-l bg-[#1d212b]" />
+      <span aria-hidden="true" className="absolute -right-[1.1cqw] top-[27%] h-[14%] w-[1.1cqw] rounded-r bg-[#1d212b]" />
+
+      <div
+        className="relative flex aspect-[390/844] flex-col overflow-hidden rounded-[13cqw]"
+        style={{ backgroundColor: PANEL_BG }}
+      >
+        <StatusBar />
+        <div className="relative min-h-0 flex-1 overflow-hidden">
+          <Image
+            src={`/panel/mobile-${lang}.webp`}
+            width={SHOTS.mobile.width}
+            height={SHOTS.mobile.height}
+            alt={alt}
+            sizes="300px"
+            className="absolute inset-x-0 top-0 h-auto w-full"
+          />
+        </div>
+        <SafariBar />
       </div>
-      {children}
+    </div>
     </div>
   );
 }
 
-function Meter({ label, value, delay }: { label: string; value: number; delay: number }) {
+function StatusBar() {
   return (
-    <div className="mb-2.5 last:mb-0">
-      <div className="mb-1 flex justify-between text-[11px] text-[#6b7280]">
-        <span>{label}</span>
-        <span className="font-mono text-[#374151]">{value}%</span>
+    <div
+      aria-hidden="true"
+      className="relative flex h-[13cqw] shrink-0 items-center justify-between px-[8cqw] pt-[1.5cqw] font-semibold text-[#111827]"
+      style={{ fontSize: "4cqw" }}
+    >
+      <span>9:41</span>
+      {/* Dynamic Island */}
+      <span className="absolute left-1/2 top-[2.6cqw] h-[8.4cqw] w-[30cqw] -translate-x-1/2 rounded-full bg-[#0b0d12]" />
+      <span className="flex items-center gap-[1.4cqw]">
+        {/* signal */}
+        <svg viewBox="0 0 18 12" className="h-[3cqw] w-auto" fill="currentColor">
+          <rect x="0" y="8" width="3" height="4" rx="0.8" />
+          <rect x="5" y="5.5" width="3" height="6.5" rx="0.8" />
+          <rect x="10" y="3" width="3" height="9" rx="0.8" />
+          <rect x="15" y="0" width="3" height="12" rx="0.8" />
+        </svg>
+        {/* wi-fi */}
+        <svg viewBox="0 0 16 12" className="h-[3cqw] w-auto" fill="currentColor">
+          <path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.2A10.6 10.6 0 0 0 8 .5 10.6 10.6 0 0 0 .5 3.5l1.2 1.2A8.9 8.9 0 0 1 8 2.2Zm0 3.4c1.5 0 2.9.6 3.9 1.5l1.2-1.2A7.3 7.3 0 0 0 8 3.9c-2 0-3.8.8-5.1 2L4.1 7.1A5.6 5.6 0 0 1 8 5.6Zm0 3.4c.6 0 1.2.2 1.6.6L8 11.5 6.4 9.6c.4-.4 1-.6 1.6-.6Z" />
+        </svg>
+        {/* battery */}
+        <svg viewBox="0 0 27 13" className="h-[3.2cqw] w-auto">
+          <rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity="0.4" />
+          <rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor" />
+          <path d="M25 4.5v4a2 2 0 0 0 0-4Z" fill="currentColor" opacity="0.5" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
+function SafariBar() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative shrink-0 border-t border-black/[0.06] bg-white/85 px-[4cqw] pb-[6.5cqw] pt-[2.6cqw] backdrop-blur"
+    >
+      <div
+        className="flex h-[10.5cqw] items-center justify-center gap-[1.6cqw] rounded-[3.4cqw] bg-[#e7e9ef] text-[#111827]"
+        style={{ fontSize: "3.9cqw" }}
+      >
+        <Lock className="h-[3.2cqw] w-[3.2cqw]" strokeWidth={2.2} />
+        <span>{SITE.panelHost}</span>
+        <RotateCw className="absolute right-[8cqw] h-[3.6cqw] w-[3.6cqw] text-[#4b5563]" strokeWidth={2.2} />
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-[#e5e9f4]">
-        <motion.div
-          className="h-full rounded-full bg-[#4f6bed]"
-          initial={{ width: 0 }}
-          animate={{ width: `${value}%` }}
-          transition={{ delay, duration: 1.2, ease }}
-        />
-      </div>
+      {/* home indicator */}
+      <span className="absolute bottom-[1.8cqw] left-1/2 h-[1.3cqw] w-[36cqw] -translate-x-1/2 rounded-full bg-[#111827]" />
     </div>
   );
 }

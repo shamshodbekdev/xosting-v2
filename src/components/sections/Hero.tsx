@@ -97,7 +97,7 @@ export function Hero() {
           </motion.ul>
         </div>
 
-        <div ref={mockupRef} className="relative mx-auto mt-16 max-w-5xl [perspective:1600px] sm:mt-20">
+        <div ref={mockupRef} className="relative mx-auto mt-16 max-w-5xl [perspective:1600px] sm:mt-20 lg:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
