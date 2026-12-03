@@ -61,7 +61,7 @@ export const LEGAL: Record<Locale, Record<LegalKind, LegalDoc>> = {
         {
           "title": "Resurslar va adolatli foydalanish",
           "body": [
-            "Har bir hisob CloudLinux orqali o'z tarifi resurslari bilan cheklangan. «Cheksiz» deb ko'rsatilgan parametrlar (trafik, saytlar va boshqalar) oddiy veb-sayt va botlar uchun mo'ljallangan va server barqarorligiga zarar yetkazmaydigan darajada qo'llaniladi.",
+            "Har bir hisob texnik vositalar orqali o'z tarifi resurslari bilan cheklangan. «Cheksiz» deb ko'rsatilgan parametrlar (trafik, saytlar va boshqalar) oddiy veb-sayt va botlar uchun mo'ljallangan va server barqarorligiga zarar yetkazmaydigan darajada qo'llaniladi.",
             "Hosting fayl almashish, video striming yoki zaxira nusxalar ombori sifatida ishlatilmaydi."
           ]
         },
@@ -219,7 +219,7 @@ export const LEGAL: Record<Locale, Record<LegalKind, LegalDoc>> = {
         {
           "title": "Ресурслар ва адолатли фойдаланиш",
           "body": [
-            "Ҳар бир ҳисоб CloudLinux орқали ўз тарифи ресурслари билан чекланган. «Чексиз» деб кўрсатилган параметрлар (трафик, сайтлар ва бошқалар) оддий веб-сайт ва ботлар учун мўлжалланган ва сервер барқарорлигига зарар етказмайдиган даражада қўлланилади.",
+            "Ҳар бир ҳисоб техник воситалар орқали ўз тарифи ресурслари билан чекланган. «Чексиз» деб кўрсатилган параметрлар (трафик, сайтлар ва бошқалар) оддий веб-сайт ва ботлар учун мўлжалланган ва сервер барқарорлигига зарар етказмайдиган даражада қўлланилади.",
             "Ҳостинг файл алмашиш, видео стриминг ёки захира нусхалар омбори сифатида ишлатилмайди."
           ]
         },
@@ -377,7 +377,7 @@ export const LEGAL: Record<Locale, Record<LegalKind, LegalDoc>> = {
         {
           "title": "Ресурсы и добросовестное использование",
           "body": [
-            "Каждый аккаунт ограничен ресурсами своего тарифа с помощью CloudLinux. Параметры, обозначенные как «безлимитные» (трафик, сайты и др.), рассчитаны на обычные сайты и ботов и предоставляются в объёме, не мешающем стабильной работе сервера.",
+            "Каждый аккаунт ограничен ресурсами своего тарифа техническими средствами. Параметры, обозначенные как «безлимитные» (трафик, сайты и др.), рассчитаны на обычные сайты и ботов и предоставляются в объёме, не мешающем стабильной работе сервера.",
             "Хостинг не предназначен для файлообменников, видеостриминга или хранения резервных копий."
           ]
         },
@@ -535,7 +535,7 @@ export const LEGAL: Record<Locale, Record<LegalKind, LegalDoc>> = {
         {
           "title": "Resources and fair use",
           "body": [
-            "Each account is limited to its plan's resources by CloudLinux. Parameters marked “unlimited” (traffic, sites, etc.) are meant for ordinary websites and bots and are provided as long as they don't affect the server's stability.",
+            "Each account is limited to its plan's resources by technical means. Parameters marked “unlimited” (traffic, sites, etc.) are meant for ordinary websites and bots and are provided as long as they don't affect the server's stability.",
             "Hosting may not be used for file sharing, video streaming or as backup storage."
           ]
         },

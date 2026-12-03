@@ -1,10 +1,10 @@
 {
   "Metadata": {
     "title": "xosting.net — Tezkor va ishonchli hosting O'zbekistonda",
-    "description": "NVMe SSD, bepul SSL, ISPmanager 6 paneli va CloudLinux izolyatsiyasi bilan hosting. Saytingizni bir necha daqiqada ishga tushiring. Tariflar oyiga 12 000 so'mdan.",
+    "description": "NVMe SSD, bepul SSL, ISPmanager 6 paneli va har bir sayt uchun alohida himoyalangan muhit bilan hosting. Saytingizni bir necha daqiqada ishga tushiring. Tariflar oyiga 12 000 so'mdan.",
     "keywords": "hosting, xosting, veb hosting, domen, NVMe hosting, SSL, O'zbekiston hosting, sayt joylashtirish",
     "ogTitle": "xosting.net — Saytingiz uchun chaqmoqdek tez hosting",
-    "ogDescription": "NVMe SSD, bepul SSL, ISPmanager 6 va CloudLinux. Checkout.uz yoki HUMO orqali to'lov. Tariflar oyiga 12 000 so'mdan."
+    "ogDescription": "NVMe SSD, bepul SSL va ISPmanager 6 paneli. Checkout.uz yoki HUMO orqali to'lov. Tariflar oyiga 12 000 so'mdan."
   },
   "Common": {
     "skip": "Asosiy kontentga o'tish",
@@ -25,10 +25,10 @@
     "how": "Qanday ishlaydi"
   },
   "Hero": {
-    "badge": "ISPmanager 6 + CloudLinux · bepul SSL",
+    "badge": "NVMe SSD · ISPmanager 6 · bepul SSL",
     "title": "Saytingiz uchun",
     "titleHighlight": "chaqmoqdek tez hosting",
-    "subtitle": "NVMe SSD disklar, bepul SSL va har bir saytni alohida himoyalaydigan CloudLinux. Saytingizni bir necha daqiqada ishga tushiring — qolganini biz o'z zimmamizga olamiz.",
+    "subtitle": "NVMe SSD disklar, bepul SSL va har bir sayt uchun alohida, himoyalangan muhit. Saytingizni bir necha daqiqada ishga tushiring — qolganini biz o'z zimmamizga olamiz.",
     "searchLabel": "Domen qidirish",
     "searchPlaceholder": "Domen nomini kiriting, masalan: mening-saytim",
     "searchButton": "Qidirish",
@@ -74,8 +74,8 @@
       "label": "Server monitoringi"
     },
     "isolation": {
-      "value": "CloudLinux",
-      "label": "Har bir sayt izolyatsiyada"
+      "value": "Izolyatsiya",
+      "label": "Har bir sayt alohida muhitda"
     }
   },
   "Features": {
@@ -86,11 +86,11 @@
     "items": {
       "speed": {
         "title": "NVMe SSD tezligi",
-        "description": "NVMe disklar, nginx va PHP 8 (LSAPI) — sahifalar va ma'lumotlar bazasi tez ishlaydi."
+        "description": "NVMe disklar, nginx va PHP 8 — sahifalar va ma'lumotlar bazasi tez ishlaydi."
       },
       "security": {
         "title": "Bepul SSL va himoya",
-        "description": "Har bir domen uchun avtomatik Let's Encrypt SSL, CageFS izolyatsiyasi va parol tanlash hujumlaridan himoya."
+        "description": "Har bir domen uchun avtomatik Let's Encrypt SSL, saytlarning bir-biridan to'liq ajratilishi va parol tanlash hujumlaridan himoya."
       },
       "backup": {
         "title": "Kunlik zaxira nusxalar",

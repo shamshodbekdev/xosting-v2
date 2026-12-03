@@ -1,10 +1,10 @@
 {
   "Metadata": {
     "title": "xosting.net — Fast, reliable hosting in Uzbekistan",
-    "description": "Hosting on NVMe SSD with free SSL, the ISPmanager 6 panel and CloudLinux isolation. Launch your site in minutes. Plans from 12,000 UZS a month.",
+    "description": "Hosting on NVMe SSD with free SSL, the ISPmanager 6 panel and an isolated environment for every site. Launch your site in minutes. Plans from 12,000 UZS a month.",
     "keywords": "hosting, web hosting, domain, NVMe hosting, SSL, Uzbekistan hosting, website hosting",
     "ogTitle": "xosting.net — Lightning-fast hosting for your website",
-    "ogDescription": "NVMe SSD, free SSL, ISPmanager 6 and CloudLinux. Pay via Checkout.uz or HUMO. Plans from 12,000 UZS a month."
+    "ogDescription": "NVMe SSD, free SSL and the ISPmanager 6 panel. Pay via Checkout.uz or HUMO. Plans from 12,000 UZS a month."
   },
   "Common": {
     "skip": "Skip to main content",
@@ -25,10 +25,10 @@
     "how": "How it works"
   },
   "Hero": {
-    "badge": "ISPmanager 6 + CloudLinux · free SSL",
+    "badge": "NVMe SSD · ISPmanager 6 · free SSL",
     "title": "Lightning-fast hosting",
     "titleHighlight": "for your website",
-    "subtitle": "NVMe SSD, free SSL and CloudLinux isolating every site. Launch your project in minutes — we take care of the rest.",
+    "subtitle": "NVMe SSD, free SSL and a separate, protected environment for every site. Launch your project in minutes — we take care of the rest.",
     "searchLabel": "Domain search",
     "searchPlaceholder": "Enter a domain name, e.g. my-website",
     "searchButton": "Search",
@@ -74,7 +74,7 @@
       "label": "Server monitoring"
     },
     "isolation": {
-      "value": "CloudLinux",
+      "value": "Isolated",
       "label": "Every site isolated"
     }
   },
@@ -86,11 +86,11 @@
     "items": {
       "speed": {
         "title": "NVMe SSD speed",
-        "description": "NVMe disks, nginx and PHP 8 (LSAPI) — pages and databases respond fast."
+        "description": "NVMe disks, nginx and PHP 8 — pages and databases respond fast."
       },
       "security": {
         "title": "Free SSL and protection",
-        "description": "Automatic Let's Encrypt SSL for every domain, CageFS isolation and protection against password guessing."
+        "description": "Automatic Let's Encrypt SSL for every domain, full isolation between sites and protection against password guessing."
       },
       "backup": {
         "title": "Daily backups",
