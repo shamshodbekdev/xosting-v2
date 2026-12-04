@@ -7,6 +7,8 @@ export const SITE = {
   apiUrl: (process.env.NEXT_PUBLIC_API_URL || "https://api.xosting.net").replace(/\/+$/, ""),
   /** Customer dashboard (orders are placed there after signing up) */
   myUrl: "https://my.xosting.net",
+  /** Guides: answers without signing in */
+  docsUrl: "https://docs.xosting.net",
   email: "info@xosting.net",
   phone: "+998945094909",
   phoneDisplay: "+998 94 509 49 09",

@@ -29,6 +29,7 @@ export function Footer() {
         { label: t("links.pricing"), href: "/#pricing" },
         { label: t("links.how"), href: "/#how" },
         { label: t("links.faq"), href: "/#faq" },
+        { label: t("links.docs"), href: SITE.docsUrl },
         { label: t("links.login"), href: authLink(locale) },
         { label: t("links.register"), href: authLink(locale, "register") },
       ],
