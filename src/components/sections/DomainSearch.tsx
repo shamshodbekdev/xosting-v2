@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Globe, Loader2, Search, XCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -8,8 +8,9 @@ import { SITE, orderUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/Button";
 
-/** Zones domain-service sells (GET /api/v1/domains/tlds); prices come from the API */
-const ZONES = [".uz", ".com", ".net", ".org", ".io"] as const;
+/** Shown until GET /api/v1/domains/tlds answers; the live list comes from domain-service */
+const DEFAULT_ZONES = [".com", ".net", ".org", ".io"];
+const MAX_ZONES = 6;
 const LABEL_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
 type Status = "available" | "taken" | "unknown" | "error";
@@ -36,7 +37,23 @@ export function DomainSearch() {
   const errorId = useId();
   const resultsId = useId();
   const [value, setValue] = useState("");
-  const [zone, setZone] = useState<string>(".uz");
+  const [zone, setZone] = useState<string>(".com");
+  const [ZONES, setZones] = useState<string[]>(DEFAULT_ZONES);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${SITE.apiUrl}/api/v1/domains/tlds`, { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows: { tld: string }[]) => {
+        const zones = rows.map((r) => `.${r.tld}`).slice(0, MAX_ZONES);
+        if (zones.length) {
+          setZones(zones);
+          setZone((z) => (zones.includes(z) ? z : zones[0]));
+        }
+      })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, []);
   const [focused, setFocused] = useState(false);
   const [error, setError] = useState<"invalid" | "unsupported" | null>(null);
   const [loading, setLoading] = useState(false);
@@ -55,7 +72,7 @@ export function DomainSearch() {
       setError("invalid");
       return;
     }
-    if (!(ZONES as readonly string[]).includes(tld)) {
+    if (!ZONES.includes(tld)) {
       setError("unsupported");
       return;
     }
