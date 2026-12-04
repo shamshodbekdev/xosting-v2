@@ -368,5 +368,12 @@
     "updated": "Oxirgi yangilanish: {date}",
     "back": "Bosh sahifaga qaytish",
     "contents": "Mundarija"
+  },
+  "NotFound": {
+    "title": "Sahifa topilmadi",
+    "text": "Siz qidirgan sahifa mavjud emas yoki boshqa manzilga ko'chirilgan. Bosh sahifadan davom eting yoki bizga yozing.",
+    "home": "Bosh sahifaga qaytish",
+    "help": "Yordam olish",
+    "meta": "Sahifa topilmadi — xosting.net"
   }
 }

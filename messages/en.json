@@ -368,5 +368,12 @@
     "updated": "Last updated: {date}",
     "back": "Back to home",
     "contents": "Contents"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for doesn't exist or has moved. Continue from the home page or write to us.",
+    "home": "Back to the home page",
+    "help": "Get help",
+    "meta": "Page not found — xosting.net"
   }
 }

@@ -1,7 +1,7 @@
 import { Mail, MessageCircle, Phone, Users } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { SITE } from "@/lib/site";
+import { SITE, authLink } from "@/lib/site";
 import { TelegramIcon } from "../icons/Telegram";
 import { Logo } from "../ui/Logo";
 
@@ -9,6 +9,7 @@ type FooterLink = { label: string; href: string; external?: boolean };
 
 export function Footer() {
   const t = useTranslations("Footer");
+  const locale = useLocale();
   const year = new Date().getFullYear();
 
   const columns: { title: string; links: FooterLink[] }[] = [
@@ -28,8 +29,8 @@ export function Footer() {
         { label: t("links.pricing"), href: "/#pricing" },
         { label: t("links.how"), href: "/#how" },
         { label: t("links.faq"), href: "/#faq" },
-        { label: t("links.login"), href: SITE.authUrl },
-        { label: t("links.register"), href: SITE.registerUrl },
+        { label: t("links.login"), href: authLink(locale) },
+        { label: t("links.register"), href: authLink(locale, "register") },
       ],
     },
   ];

@@ -19,9 +19,17 @@ export const SITE = {
 const DASHBOARD_PREFIX: Record<string, string> = { uz: "", "uz-cyrl": "/uz-cyrl", ru: "/ru", en: "/en" };
 
 /**
- * Sign-up link that lands on the order page with the choice already made: auth.xosting.net
- * sends the new customer to `next` (my.xosting.net is on its allow-list).
+ * Link to auth.xosting.net (sign in or sign up) in the visitor's language: auth reads `lang`,
+ * and after signing in sends the customer to `next` (my.xosting.net is on its allow-list).
  */
+export function authLink(locale: string, page: "login" | "register" = "login", next?: string): string {
+  const url = new URL(page === "register" ? SITE.registerUrl : `${SITE.authUrl}/`);
+  if (next) url.searchParams.set("next", next);
+  url.searchParams.set("lang", locale);
+  return url.toString();
+}
+
+/** Sign-up link that lands on the order page with the choice already made */
 export function orderUrl(
   locale: string,
   { plan = "business", cycle = "monthly", domain }: { plan?: string; cycle?: "monthly" | "yearly"; domain?: string } = {},
@@ -30,5 +38,13 @@ export function orderUrl(
   checkout.searchParams.set("plan", plan);
   checkout.searchParams.set("cycle", cycle);
   if (domain) checkout.searchParams.set("domain", domain);
-  return `${SITE.registerUrl}?next=${encodeURIComponent(checkout.toString())}`;
+  return authLink(locale, "register", checkout.toString());
+}
+
+/** Cookie shared by every *.xosting.net site, so the chosen language follows the visitor */
+export const SHARED_LANG_COOKIE = "xosting-lang";
+
+export function rememberLanguage(locale: string) {
+  const domain = window.location.hostname.endsWith("xosting.net") ? "; domain=.xosting.net" : "";
+  document.cookie = `${SHARED_LANG_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax${domain}${window.location.protocol === "https:" ? "; secure" : ""}`;
 }

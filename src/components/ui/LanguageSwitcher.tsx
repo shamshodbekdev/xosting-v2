@@ -6,6 +6,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { localeLabels, locales, type Locale } from "@/i18n/routing";
+import { rememberLanguage } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Flag } from "./Flag";
 
@@ -34,6 +35,8 @@ export function LanguageSwitcher({ className, align = "right" }: { className?: s
 
   const select = (next: Locale) => {
     setOpen(false);
+    // remembered for the next visit here and on auth/my.xosting.net
+    rememberLanguage(next);
     if (next === locale) return;
     startTransition(() => router.replace(pathname, { locale: next, scroll: false }));
   };

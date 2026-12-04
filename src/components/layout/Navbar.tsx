@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, LogIn, Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { localePath, type Locale } from "@/i18n/routing";
-import { SITE } from "@/lib/site";
+import { authLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "../ui/Button";
 import { LanguageSwitcher } from "../ui/LanguageSwitcher";
@@ -19,6 +19,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const pendingSection = useRef<string | null>(null);
   const locale = useLocale() as Locale;
   const pathname = usePathname();
   // Section links work from every page: on the home page they scroll, elsewhere they go home first
@@ -49,7 +50,15 @@ export function Navbar() {
 
   // Lock page scroll + close on Escape while the mobile menu is open
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      const id = pendingSection.current;
+      pendingSection.current = null;
+      if (id) {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", `#${id}`);
+      }
+      return;
+    }
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -103,10 +112,10 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher className="hidden sm:block" />
-          <ButtonLink href={SITE.authUrl} variant="ghost" size="sm" className="hidden lg:inline-flex">
+          <ButtonLink href={authLink(locale)} variant="ghost" size="sm" className="hidden lg:inline-flex">
             {t("login")}
           </ButtonLink>
-          <ButtonLink href={SITE.registerUrl} size="sm" className="hidden sm:inline-flex">
+          <ButtonLink href={authLink(locale, "register")} size="sm" className="hidden sm:inline-flex">
             {t("start")}
             <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
           </ButtonLink>
@@ -155,7 +164,15 @@ export function Navbar() {
                   >
                     <a
                       href={sectionHref(id)}
-                      onClick={() => setOpen(false)}
+                      onClick={(e) => {
+                        // the page is scroll-locked while the menu is open: close it first,
+                        // then scroll once the lock is gone
+                        if (pathname === "/") {
+                          e.preventDefault();
+                          pendingSection.current = id;
+                        }
+                        setOpen(false);
+                      }}
                       className="flex items-center justify-between border-b border-white/[0.06] py-4 text-2xl font-medium tracking-tight text-white/90 transition-colors hover:text-white"
                     >
                       {t(id)}
@@ -170,11 +187,11 @@ export function Navbar() {
                 transition={{ delay: 0.3, duration: 0.35 }}
                 className="mt-auto flex flex-col gap-3 pt-10"
               >
-                <ButtonLink href={SITE.authUrl} variant="secondary" size="lg" className="w-full">
+                <ButtonLink href={authLink(locale)} variant="secondary" size="lg" className="w-full">
                   <LogIn className="h-4 w-4" />
                   {t("login")}
                 </ButtonLink>
-                <ButtonLink href={SITE.registerUrl} size="lg" className="w-full">
+                <ButtonLink href={authLink(locale, "register")} size="lg" className="w-full">
                   {t("start")}
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>

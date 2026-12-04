@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useSyncExternalStore } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Aurora } from "../ui/Aurora";
@@ -33,6 +33,10 @@ export function Hero() {
   const rotateX = useTransform(scrollYProgress, [0, 1], [22, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
   const opacity = useTransform(scrollYProgress, [0, 0.4], [0.5, 1]);
+  // decided after hydration: the server can't know the setting, and React keeps the server's
+  // inline style when the first client render differs
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const reduceMotion = useReducedMotion() && hydrated;
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden pt-[calc(var(--nav-height)+3.5rem)] sm:pt-[calc(var(--nav-height)+5rem)]">
@@ -103,7 +107,13 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.5, ease }}
           >
-            <motion.div style={{ rotateX, scale, opacity, transformOrigin: "center top" }}>
+            {/* the scroll-linked tilt and fade are skipped for visitors who ask for less motion */}
+            <motion.div style={{
+                rotateX: reduceMotion ? 0 : rotateX,
+                scale: reduceMotion ? 1 : scale,
+                opacity: reduceMotion ? 1 : opacity,
+                transformOrigin: "center top",
+              }}>
               <IspPanel />
             </motion.div>
           </motion.div>
@@ -114,3 +124,5 @@ export function Hero() {
     </section>
   );
 }
+
+const noopSubscribe = () => () => {};

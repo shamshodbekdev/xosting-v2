@@ -1,12 +1,13 @@
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { SITE } from "@/lib/site";
+import { useLocale, useTranslations } from "next-intl";
+import { SITE, authLink } from "@/lib/site";
 import { TelegramIcon } from "../icons/Telegram";
 import { ButtonLink } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 
 export function CTA() {
   const t = useTranslations("CTA");
+  const locale = useLocale();
 
   return (
     <section aria-labelledby="cta-title" className="relative py-20 sm:py-28">
@@ -27,7 +28,7 @@ export function CTA() {
               {t("subtitle")}
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href={SITE.registerUrl} size="lg" className="w-full sm:w-auto">
+              <ButtonLink href={authLink(locale, "register")} size="lg" className="w-full sm:w-auto">
                 {t("primary")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
               </ButtonLink>
