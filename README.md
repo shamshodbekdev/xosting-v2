@@ -92,3 +92,23 @@ npm run dev        # http://localhost:3000
 | [auth-xosting](https://github.com/shamshodbekdev/auth-xosting) | Sign-in and registration ([auth.xosting.net](https://auth.xosting.net)) |
 | my-xosting | Customer dashboard ([my.xosting.net](https://my.xosting.net)) |
 | admin-xosting | Staff back office |
+
+## Themes
+
+Light is the default; dark is optional. `<html data-theme="light|dark">` is set before the first
+paint from the `xosting-theme` cookie (domain `.xosting.net`), the same cookie that
+auth.xosting.net and my.xosting.net read, so one choice applies to every site. The navbar
+button changes it.
+
+Components use only semantic tokens from `src/app/globals.css`:
+
+| Token | Use |
+|---|---|
+| `ink-950` / `ink-900` / `ink-800` | page, section and raised surfaces |
+| `fg`, `fg-muted`, `fg-subtle`, `fg-faint` | text levels (all meet WCAG AA) |
+| `line`, `line-strong` | hairlines and borders |
+| `card`, `card-strong` | quiet fills |
+
+Put `data-theme="dark"` on an element to keep it dark inside the light page (the code window
+does). Nothing animates on its own: no blur filters, no infinite animations, no motion
+library. Keep it that way.
