@@ -25,7 +25,7 @@
     "how": "Qanday ishlaydi"
   },
   "Hero": {
-    "badge": "NVMe SSD · ISPmanager 6 · bepul SSL",
+    "badge": "24 soat bepul sinov · NVMe SSD · bepul SSL",
     "title": "Saytingiz uchun",
     "titleHighlight": "chaqmoqdek tez hosting",
     "subtitle": "NVMe SSD disklar, bepul SSL va har bir sayt uchun alohida, himoyalangan muhit. Saytingizni bir necha daqiqada ishga tushiring — qolganini biz o'z zimmamizga olamiz.",
@@ -39,13 +39,13 @@
     "perks": {
       "ssl": "Bepul SSL",
       "migration": "Bepul ko'chirish",
-      "setup": "Bir zumda ishga tushirish"
+      "setup": "24 soat bepul sinab ko'ring"
     },
     "panel": {
       "status": "Hisob faol",
       "alt": "isp.xosting.net — ISPmanager 6 boshqaruv paneli: saytlar, ma'lumotlar bazalari, pochta va server resurslari"
     },
-    "badgeTag": "Yangi",
+    "badgeTag": "Bepul",
     "domain": {
       "checking": "Tekshirilmoqda...",
       "available": "{domain} bo'sh!",
@@ -154,7 +154,7 @@
     "eyebrow": "Narxlar",
     "title": "Har qanday loyiha uchun",
     "titleHighlight": "shaffof narxlar",
-    "subtitle": "Yashirin to'lovlarsiz. Istalgan vaqtda tarifni o'zgartirishingiz mumkin.",
+    "subtitle": "Yashirin to'lovlarsiz. Birinchi hostingni 24 soat bepul sinab ko'ring — karta kerak emas.",
     "monthly": "Oylik",
     "yearly": "Yillik",
     "save": "-20%",

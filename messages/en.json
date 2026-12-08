@@ -25,7 +25,7 @@
     "how": "How it works"
   },
   "Hero": {
-    "badge": "NVMe SSD · ISPmanager 6 · free SSL",
+    "badge": "24-hour free trial · NVMe SSD · free SSL",
     "title": "Lightning-fast hosting",
     "titleHighlight": "for your website",
     "subtitle": "NVMe SSD, free SSL and a separate, protected environment for every site. Launch your project in minutes — we take care of the rest.",
@@ -39,13 +39,13 @@
     "perks": {
       "ssl": "Free SSL",
       "migration": "Free migration",
-      "setup": "Instant setup"
+      "setup": "Try free for 24 hours"
     },
     "panel": {
       "status": "Account active",
       "alt": "isp.xosting.net — the ISPmanager 6 control panel: websites, databases, mail and server resources"
     },
-    "badgeTag": "New",
+    "badgeTag": "Free",
     "domain": {
       "checking": "Checking...",
       "available": "{domain} is available!",
@@ -154,7 +154,7 @@
     "eyebrow": "Pricing",
     "title": "Transparent pricing",
     "titleHighlight": "for every project",
-    "subtitle": "No hidden fees. Switch plans whenever you need.",
+    "subtitle": "No hidden fees. Try your first hosting free for 24 hours — no card needed.",
     "monthly": "Monthly",
     "yearly": "Yearly",
     "save": "-20%",
