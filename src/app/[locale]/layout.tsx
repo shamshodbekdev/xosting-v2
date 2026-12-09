@@ -3,7 +3,6 @@ import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { MotionProvider } from "@/components/ui/MotionProvider";
 import { htmlLang, localePath, locales, ogLocale, routing } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
 import { Analytics } from "@/components/analytics/Analytics";
@@ -26,8 +25,8 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#080B12",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -86,6 +85,9 @@ export async function generateMetadata({ params }: Omit<LayoutProps, "children">
   };
 }
 
+const THEME_SCRIPT =
+  '(function(){try{var t=(document.cookie.match(/(?:^|; )xosting-theme=(light|dark)/)||[])[1];if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}})();';
+
 /** Only what client components translate goes to the browser (the rest renders on the server) */
 const CLIENT_NAMESPACES = ["Common", "Nav", "Hero", "Pricing", "FAQ", "Chat"] as const;
 
@@ -99,10 +101,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   setRequestLocale(locale);
 
   return (
-    <html lang={htmlLang[locale]} className={inter.variable} data-scroll-behavior="smooth">
+    <html lang={htmlLang[locale]} className={inter.variable} data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* the visitor's theme (shared with auth and the dashboard) before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-dvh bg-ink-950 antialiased">
         <NextIntlClientProvider messages={pick(await getMessages(), CLIENT_NAMESPACES)}>
-          <MotionProvider>{children}</MotionProvider>
+          {children}
           <Analytics site="landing" />
         </NextIntlClientProvider>
       </body>

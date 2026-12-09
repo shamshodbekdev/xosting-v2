@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, LogIn, Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -11,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { ButtonLink } from "../ui/Button";
 import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 import { Logo } from "../ui/Logo";
+import { ThemeToggle } from "../ui/ThemeToggle";
 
 const NAV_ITEMS = ["features", "pricing", "how", "payments", "faq"] as const;
 
@@ -25,7 +25,7 @@ export function Navbar() {
   // Section links work from every page: on the home page they scroll, elsewhere they go home first
   const sectionHref = (id: string) => (pathname === "/" ? `#${id}` : `${localePath(locale)}#${id}`);
 
-  // Glass background once the page is scrolled
+  // Solid background once the page is scrolled
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -76,10 +76,8 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={cn(
-          "absolute inset-0 border-b transition-all duration-500",
-          scrolled || open
-            ? "border-white/[0.07] bg-ink-950/70 backdrop-blur-xl backdrop-saturate-150"
-            : "border-transparent bg-transparent",
+          "absolute inset-0 border-b transition-colors duration-200",
+          scrolled || open ? "border-line bg-ink-950" : "border-transparent bg-transparent",
         )}
       />
       <nav className="relative mx-auto flex h-[var(--nav-height)] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -87,30 +85,24 @@ export function Navbar() {
           <Logo eager className="h-6 sm:h-7" />
         </Link>
 
-        <ul className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1 lg:flex">
+        <ul className="hidden items-center gap-1 rounded-full border border-line bg-card p-1 lg:flex">
           {NAV_ITEMS.map((id) => (
-            <li key={id} className="relative">
+            <li key={id}>
               <a
                 href={sectionHref(id)}
                 className={cn(
-                  "relative z-10 block rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
-                  active === id ? "text-white" : "text-white/60 hover:text-white",
+                  "block rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+                  active === id ? "bg-card-strong text-fg" : "text-fg-subtle hover:text-fg",
                 )}
               >
                 {t(id)}
               </a>
-              {active === id && (
-                <motion.span
-                  layoutId="nav-active"
-                  className="absolute inset-0 rounded-full bg-white/[0.08]"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                />
-              )}
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <LanguageSwitcher className="hidden sm:block" />
           <ButtonLink href={authLink(locale)} variant="ghost" size="sm" className="hidden lg:inline-flex">
             {t("login")}
@@ -125,43 +117,23 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t("closeMenu") : t("openMenu")}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white transition-colors hover:bg-white/[0.08] lg:hidden"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-fg transition-colors hover:bg-card-strong lg:hidden"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={open ? "x" : "menu"}
-                initial={{ opacity: 0, rotate: -90 }}
-                animate={{ opacity: 1, rotate: 0 }}
-                exit={{ opacity: 0, rotate: 90 }}
-                transition={{ duration: 0.15 }}
-              >
-                {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </motion.span>
-            </AnimatePresence>
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
+      {open && (
+          <div
             id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 bottom-0 top-[var(--nav-height)] overflow-y-auto bg-ink-950/95 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[var(--nav-height)] animate-fade-in overflow-y-auto bg-ink-950 lg:hidden"
           >
             <div className="flex min-h-full flex-col px-4 pb-8 pt-4 sm:px-6">
               <LanguageSwitcher className="mb-2 self-start sm:hidden" align="left" />
               <ul className="flex flex-col">
-                {NAV_ITEMS.map((id, i) => (
-                  <motion.li
-                    key={id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.04 * i + 0.05, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  >
+                {NAV_ITEMS.map((id) => (
+                  <li key={id}>
                     <a
                       href={sectionHref(id)}
                       onClick={(e) => {
@@ -173,20 +145,15 @@ export function Navbar() {
                         }
                         setOpen(false);
                       }}
-                      className="flex items-center justify-between border-b border-white/[0.06] py-4 text-2xl font-medium tracking-tight text-white/90 transition-colors hover:text-white"
+                      className="flex items-center justify-between border-b border-line py-4 text-2xl font-medium tracking-tight text-fg-muted transition-colors hover:text-fg"
                     >
                       {t(id)}
-                      <ArrowRight className="h-5 w-5 text-white/30" />
+                      <ArrowRight className="h-5 w-5 text-fg-faint" />
                     </a>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.35 }}
-                className="mt-auto flex flex-col gap-3 pt-10"
-              >
+              <div className="mt-auto flex flex-col gap-3 pt-10">
                 <ButtonLink href={authLink(locale)} variant="secondary" size="lg" className="w-full">
                   <LogIn className="h-4 w-4" />
                   {t("login")}
@@ -195,11 +162,10 @@ export function Navbar() {
                   {t("start")}
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>
-              </motion.div>
+              </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </header>
   );
 }

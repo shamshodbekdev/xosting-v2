@@ -36,23 +36,23 @@ export function HowItWorks() {
           {steps.map((step, i) => {
             const Icon = ICONS[i] ?? Rocket;
             return (
-              <Reveal as="li" key={step.title} delay={i * 0.1} className="relative">
+              <Reveal as="li" key={step.title} className="relative">
                 <div className="glass flex h-full flex-col items-center rounded-3xl px-6 pb-8 pt-6 text-center">
-                  <span className="relative flex h-20 w-20 items-center justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-brand-500/25 to-cyan-glow/10 text-brand-200 shadow-lg shadow-brand-900/40">
+                  <span className="relative flex h-20 w-20 items-center justify-center rounded-3xl border border-line bg-gradient-to-br from-brand-500/25 to-cyan-glow/10 text-brand-200 shadow-lg shadow-brand-900/40">
                     <Icon className="h-8 w-8" aria-hidden="true" />
                     <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-glow text-sm font-semibold text-white ring-4 ring-ink-950">
                       {i + 1}
                     </span>
                   </span>
-                  <h3 className="mt-6 text-lg font-semibold text-white">{step.title}</h3>
-                  <p className="mt-2 text-pretty text-sm leading-relaxed text-white/65">{step.description}</p>
+                  <h3 className="mt-6 text-lg font-semibold text-fg">{step.title}</h3>
+                  <p className="mt-2 text-pretty text-sm leading-relaxed text-fg-subtle">{step.description}</p>
                 </div>
               </Reveal>
             );
           })}
         </ol>
 
-        <Reveal delay={0.2} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <Reveal className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <ButtonLink href="#pricing" size="lg" className="w-full sm:w-auto">
             {t("cta")}
             <ArrowRight className="h-4 w-4" />

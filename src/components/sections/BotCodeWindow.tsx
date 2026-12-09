@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { BrandSlug } from "@/lib/brand-icons";
 import { BrandMark } from "../icons/BrandMark";
@@ -72,16 +71,16 @@ function highlight(code: string): ReactNode[] {
     const idx = m.index ?? 0;
     if (idx > last) out.push(code.slice(last, idx));
     const cls = m[1]
-      ? "text-emerald-300"
+      ? "text-emerald-600 dark:text-emerald-300"
       : m[2]
-        ? "text-white/35 italic"
+        ? "text-fg-faint italic"
         : m[3]
-          ? "text-violet-300"
+          ? "text-violet-600 dark:text-violet-300"
           : m[4]
-            ? "text-amber-300"
+            ? "text-amber-700 dark:text-amber-300"
             : m[5]
-              ? "text-rose-300"
-              : "text-cyan-300";
+              ? "text-rose-600 dark:text-rose-300"
+              : "text-cyan-600 dark:text-cyan-300";
     out.push(
       <span key={key++} className={cls}>
         {m[0]}
@@ -108,8 +107,8 @@ export function BotCodeWindow({ reply, tabsLabel, status }: { reply: string; tab
   };
 
   return (
-    <div className="gradient-border relative overflow-hidden rounded-3xl bg-ink-900/85 shadow-[0_40px_120px_-30px_rgb(38_165_228/0.35)] backdrop-blur-xl">
-      <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3">
+    <div data-theme="dark" className="relative overflow-hidden rounded-3xl border border-line-strong bg-ink-900 text-fg shadow-[0_30px_80px_-30px_rgb(15_23_42/0.45)]">
+      <div className="flex items-center gap-3 border-b border-line px-4 py-3">
         <div className="flex gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
@@ -133,7 +132,7 @@ export function BotCodeWindow({ reply, tabsLabel, status }: { reply: string; tab
               onClick={() => setActive(i)}
               className={cn(
                 "flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
-                i === active ? "bg-white/[0.08] text-white" : "text-white/60 hover:bg-white/[0.04] hover:text-white/75",
+                i === active ? "bg-card-strong text-fg" : "text-fg-subtle hover:bg-card hover:text-fg-muted",
               )}
             >
               <BrandMark slug={s.slug} className="h-3.5 w-3.5" />
@@ -150,30 +149,21 @@ export function BotCodeWindow({ reply, tabsLabel, status }: { reply: string; tab
         tabIndex={0}
         className="relative"
       >
-        <div className="flex items-center justify-between px-5 pt-4 font-mono text-[11px] text-white/35">
+        <div className="flex items-center justify-between px-5 pt-4 font-mono text-[11px] text-fg-faint">
           <span>{snippet.file}</span>
           <span className="flex items-center gap-1.5 text-emerald-300/80">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-emerald-400" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            </span>
+            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
             {status}
           </span>
         </div>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.pre
+          <pre
             key={snippet.id}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.25 }}
             // kod gorizontal aylanadi: klaviatura bilan ham aylantirsa bo'lsin
             tabIndex={0}
-            className="scrollbar-none min-h-[17rem] overflow-x-auto rounded-b-2xl px-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-400/60 pb-12 pt-3 sm:pb-28 font-mono text-[12px] leading-[1.75] text-white/80 sm:text-[13px]"
+            className="scrollbar-none min-h-[17rem] overflow-x-auto rounded-b-2xl px-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-400/60 pb-12 pt-3 sm:pb-28 font-mono text-[12px] leading-[1.75] text-fg-muted sm:text-[13px]"
           >
             <code>{highlight(snippet.code(reply))}</code>
-          </motion.pre>
-        </AnimatePresence>
+          </pre>
       </div>
     </div>
   );

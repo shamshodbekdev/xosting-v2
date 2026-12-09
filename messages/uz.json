@@ -22,7 +22,9 @@
     "closeMenu": "Menyuni yopish",
     "language": "Tilni tanlash",
     "home": "Bosh sahifa",
-    "how": "Qanday ishlaydi"
+    "how": "Qanday ishlaydi",
+    "themeLight": "Yorug' rejim",
+    "themeDark": "Qorong'i rejim"
   },
   "Hero": {
     "badge": "24 soat bepul sinov · NVMe SSD · bepul SSL",

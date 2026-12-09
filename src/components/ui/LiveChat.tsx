@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, ArrowRight, Headset, Loader2, MessageCircle, RotateCcw, SendHorizontal, ShieldCheck, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -307,24 +306,18 @@ export function LiveChat() {
 
   return (
     <>
-      <AnimatePresence>
         {open && (
-          <motion.div
+          <div
             id={ids.panel}
             role="dialog"
             aria-modal="false"
             aria-label={t("title")}
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-3 bottom-24 z-[60] flex max-h-[min(660px,calc(100dvh-8rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900/95 shadow-[0_30px_100px_-20px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.03)] backdrop-blur-2xl sm:inset-x-auto sm:right-6 sm:w-[390px]"
+            className="fixed inset-x-3 bottom-24 z-[60] flex max-h-[min(660px,calc(100dvh-8rem))] animate-fade-in flex-col overflow-hidden rounded-3xl border border-line-strong bg-ink-800 shadow-[0_20px_60px_-20px_rgb(15_23_42/0.35)] sm:inset-x-auto sm:right-6 sm:w-[390px]"
           >
             {/* Header */}
-            <div className="relative overflow-hidden border-b border-white/[0.06] px-5 py-4">
-              <div aria-hidden="true" className="absolute -right-10 -top-16 h-40 w-40 rounded-full bg-brand-500/30 blur-3xl" />
+            <div className="relative overflow-hidden border-b border-line px-5 py-4">
               <div className="relative flex items-center gap-3">
-                <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-glow text-white shadow-lg shadow-brand-500/30">
+                <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-white">
                   <Headset className="h-5 w-5" aria-hidden="true" />
                   <span
                     className={cn(
@@ -334,8 +327,8 @@ export function LiveChat() {
                   />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-white">{t("title")}</p>
-                  <p className={cn("truncate text-xs", online ? "text-emerald-300/90" : "text-white/60")}>
+                  <p className="font-semibold text-fg">{t("title")}</p>
+                  <p className={cn("truncate text-xs", online ? "text-emerald-300/90" : "text-fg-subtle")}>
                     {online === null ? " " : lastStaff && online ? `${lastStaff.staff_name} · ${statusLine}` : statusLine}
                   </p>
                 </div>
@@ -343,7 +336,7 @@ export function LiveChat() {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label={t("close")}
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/[0.08] hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-card-strong hover:text-fg"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -352,12 +345,12 @@ export function LiveChat() {
 
             {!session ? (
               <form onSubmit={startChat} noValidate className="flex flex-col gap-4 overflow-y-auto p-5">
-                <div className="rounded-2xl rounded-tl-md border border-white/[0.06] bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-white/85">
+                <div className="rounded-2xl rounded-tl-md border border-line bg-card px-4 py-3 text-sm leading-relaxed text-fg-muted">
                   {online ? t("introOnline") : t("introOffline")}
                 </div>
 
                 <div>
-                  <label htmlFor={ids.name} className="mb-1.5 block text-xs font-medium text-white/70">
+                  <label htmlFor={ids.name} className="mb-1.5 block text-xs font-medium text-fg-subtle">
                     {t("nameLabel")}
                   </label>
                   <input
@@ -374,28 +367,28 @@ export function LiveChat() {
                     aria-invalid={!!errors.name}
                     aria-describedby={errors.name ? ids.nameErr : undefined}
                     className={cn(
-                      "h-12 w-full rounded-xl border bg-white/[0.03] px-4 text-[15px] text-white placeholder:text-white/45 transition-colors focus:bg-white/[0.05] focus:outline-none",
-                      errors.name ? "border-red-400/60" : "border-white/10 focus:border-brand-400/60",
+                      "h-12 w-full rounded-xl border bg-card px-4 text-[15px] text-fg placeholder:text-fg-faint transition-colors focus:bg-card focus:outline-none",
+                      errors.name ? "border-red-400/60" : "border-line focus:border-brand-400/60",
                     )}
                   />
                   {errors.name && (
-                    <p id={ids.nameErr} className="mt-1.5 text-xs text-red-300">
+                    <p id={ids.nameErr} className="mt-1.5 text-xs text-red-600 dark:text-red-300">
                       {t("nameError")}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor={ids.phone} className="mb-1.5 block text-xs font-medium text-white/70">
+                  <label htmlFor={ids.phone} className="mb-1.5 block text-xs font-medium text-fg-subtle">
                     {t("phoneLabel")}
                   </label>
                   <div
                     className={cn(
-                      "flex h-12 items-center rounded-xl border bg-white/[0.03] transition-colors focus-within:bg-white/[0.05]",
-                      errors.phone ? "border-red-400/60" : "border-white/10 focus-within:border-brand-400/60",
+                      "flex h-12 items-center rounded-xl border bg-card transition-colors focus-within:bg-card",
+                      errors.phone ? "border-red-400/60" : "border-line focus-within:border-brand-400/60",
                     )}
                   >
-                    <span className="border-r border-white/10 px-3.5 text-[15px] text-white/70">+998</span>
+                    <span className="border-r border-line px-3.5 text-[15px] text-fg-subtle">+998</span>
                     <input
                       id={ids.phone}
                       type="tel"
@@ -411,18 +404,18 @@ export function LiveChat() {
                       placeholder="(90) 123-45-67"
                       aria-invalid={!!errors.phone}
                       aria-describedby={errors.phone ? ids.phoneErr : undefined}
-                      className="h-full min-w-0 flex-1 bg-transparent px-3.5 text-[15px] tabular-nums text-white placeholder:text-white/45 focus:outline-none"
+                      className="h-full min-w-0 flex-1 bg-transparent px-3.5 text-[15px] tabular-nums text-fg placeholder:text-fg-faint focus:outline-none"
                     />
                   </div>
                   {errors.phone && (
-                    <p id={ids.phoneErr} className="mt-1.5 text-xs text-red-300">
+                    <p id={ids.phoneErr} className="mt-1.5 text-xs text-red-600 dark:text-red-300">
                       {t("phoneError")}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor={ids.message} className="mb-1.5 block text-xs font-medium text-white/70">
+                  <label htmlFor={ids.message} className="mb-1.5 block text-xs font-medium text-fg-subtle">
                     {t("messageLabel")}
                   </label>
                   <textarea
@@ -438,12 +431,12 @@ export function LiveChat() {
                     aria-invalid={!!errors.message}
                     aria-describedby={errors.message ? ids.messageErr : undefined}
                     className={cn(
-                      "w-full resize-none rounded-xl border bg-white/[0.03] px-4 py-3 text-[15px] text-white placeholder:text-white/45 transition-colors focus:bg-white/[0.05] focus:outline-none",
-                      errors.message ? "border-red-400/60" : "border-white/10 focus:border-brand-400/60",
+                      "w-full resize-none rounded-xl border bg-card px-4 py-3 text-[15px] text-fg placeholder:text-fg-faint transition-colors focus:bg-card focus:outline-none",
+                      errors.message ? "border-red-400/60" : "border-line focus:border-brand-400/60",
                     )}
                   />
                   {errors.message && (
-                    <p id={ids.messageErr} className="mt-1.5 text-xs text-red-300">
+                    <p id={ids.messageErr} className="mt-1.5 text-xs text-red-600 dark:text-red-300">
                       {t("messageError")}
                     </p>
                   )}
@@ -462,7 +455,7 @@ export function LiveChat() {
                 />
 
                 {notice && (notice === "sendError" || notice === "rateLimited") && (
-                  <p role="alert" className="flex items-start gap-2 rounded-xl border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+                  <p role="alert" className="flex items-start gap-2 rounded-xl border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-200">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     {t(notice)}
                   </p>
@@ -474,11 +467,11 @@ export function LiveChat() {
                   {!starting && <ArrowRight className="h-4 w-4" />}
                 </Button>
 
-                <p className="flex items-start gap-2 text-xs leading-relaxed text-white/60">
+                <p className="flex items-start gap-2 text-xs leading-relaxed text-fg-subtle">
                   <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
                     {t("privacy")}{" "}
-                    <Link href="/privacy" className="underline underline-offset-2 hover:text-white">
+                    <Link href="/privacy" className="underline underline-offset-2 hover:text-fg">
                       {t("privacyLink")}
                     </Link>
                   </span>
@@ -488,7 +481,7 @@ export function LiveChat() {
                   href={SITE.support.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/[0.06] py-3 text-sm text-white/70 transition-colors hover:border-white/15 hover:text-white"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-line py-3 text-sm text-fg-subtle transition-colors hover:border-line-strong hover:text-fg"
                 >
                   <TelegramIcon className="h-4 w-4 text-[#2AABEE]" />
                   {t("telegram")}
@@ -510,12 +503,12 @@ export function LiveChat() {
                           "whitespace-pre-wrap break-words px-4 py-2.5 text-sm leading-relaxed",
                           m.author === "visitor"
                             ? "rounded-2xl rounded-br-md bg-gradient-to-br from-brand-500 to-brand-600 text-white shadow-md shadow-brand-600/20"
-                            : "rounded-2xl rounded-tl-md border border-white/[0.06] bg-white/[0.05] text-white/90",
+                            : "rounded-2xl rounded-tl-md border border-line bg-card text-fg-muted",
                         )}
                       >
                         {m.body}
                       </div>
-                      <span className="px-1 text-[11px] text-white/50">
+                      <span className="px-1 text-[11px] text-fg-faint">
                         {m.author === "staff" ? `${m.staff_name || t("agent")} · ` : ""}
                         {timeOf(m.created_at)}
                       </span>
@@ -526,7 +519,7 @@ export function LiveChat() {
                     <div key={`p${m.localId}`} className="flex max-w-[85%] flex-col items-end gap-1 self-end">
                       <div
                         className={cn(
-                          "whitespace-pre-wrap break-words rounded-2xl rounded-br-md px-4 py-2.5 text-sm leading-relaxed text-white",
+                          "whitespace-pre-wrap break-words rounded-2xl rounded-br-md px-4 py-2.5 text-sm leading-relaxed text-fg",
                           m.state === "failed" ? "border border-red-400/40 bg-red-500/15" : "bg-brand-600/60",
                         )}
                       >
@@ -536,13 +529,13 @@ export function LiveChat() {
                         <button
                           type="button"
                           onClick={() => deliver(m.body, m.localId)}
-                          className="inline-flex items-center gap-1 px-1 text-[11px] text-red-300 hover:text-red-200"
+                          className="inline-flex items-center gap-1 px-1 text-[11px] text-red-600 dark:text-red-300 hover:text-red-200"
                         >
                           <RotateCcw className="h-3 w-3" />
                           {t("retry")}
                         </button>
                       ) : (
-                        <span className="px-1 text-[11px] text-white/50">{t("sending")}</span>
+                        <span className="px-1 text-[11px] text-fg-faint">{t("sending")}</span>
                       )}
                     </div>
                   ))}
@@ -552,16 +545,16 @@ export function LiveChat() {
                       role={notice === "sendError" || notice === "rateLimited" ? "alert" : "status"}
                       className={cn(
                         "mx-auto max-w-[95%] rounded-xl px-3 py-2 text-center text-xs leading-relaxed",
-                        notice === "sendError" || notice === "rateLimited" ? "bg-red-500/10 text-red-200" : "bg-white/[0.04] text-white/70",
+                        notice === "sendError" || notice === "rateLimited" ? "bg-red-500/10 text-red-600 dark:text-red-200" : "bg-card text-fg-subtle",
                       )}
                     >
                       {notice === "savedOffline" ? t("savedOffline", { phone: session.phone }) : t(notice)}
                     </p>
                   )}
-                  {closed && <p className="mx-auto max-w-[95%] text-center text-xs text-white/60">{t("closed")}</p>}
+                  {closed && <p className="mx-auto max-w-[95%] text-center text-xs text-fg-subtle">{t("closed")}</p>}
                 </div>
 
-                <form onSubmit={send} className="flex items-end gap-2 border-t border-white/[0.06] p-3">
+                <form onSubmit={send} className="flex items-end gap-2 border-t border-line p-3">
                   <textarea
                     ref={inputRef}
                     value={draft}
@@ -576,7 +569,7 @@ export function LiveChat() {
                     placeholder={t("inputPlaceholder")}
                     aria-label={t("inputPlaceholder")}
                     maxLength={2000}
-                    className="max-h-32 min-h-11 min-w-0 flex-1 resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-[15px] text-white placeholder:text-white/45 transition-colors focus:border-brand-400/60 focus:outline-none"
+                    className="max-h-32 min-h-11 min-w-0 flex-1 resize-none rounded-xl border border-line bg-card px-4 py-2.5 text-[15px] text-fg placeholder:text-fg-faint transition-colors focus:border-brand-400/60 focus:outline-none"
                   />
                   <button
                     type="submit"
@@ -590,42 +583,24 @@ export function LiveChat() {
                 <button
                   type="button"
                   onClick={newConversation}
-                  className="border-t border-white/[0.06] py-2.5 text-xs text-white/60 transition-colors hover:text-white"
+                  className="border-t border-line py-2.5 text-xs text-fg-subtle transition-colors hover:text-fg"
                 >
                   {t("newChat")}
                 </button>
               </div>
             )}
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
-      <motion.button
+      <button
         type="button"
         onClick={() => toggle()}
         aria-expanded={open}
         aria-controls={open ? ids.panel : undefined}
         aria-label={open ? t("close") : unread ? `${t("open")} — ${t("unread", { count: unread })}` : t("open")}
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 1.2, type: "spring", stiffness: 260, damping: 20 }}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.94 }}
-        className="fixed bottom-5 right-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 text-white shadow-[0_10px_40px_-6px_rgb(59_130_246/0.8),inset_0_1px_0_rgb(255_255_255/0.3)] sm:bottom-6 sm:right-6"
+        className="fixed bottom-5 right-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30 transition-transform hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6"
       >
-        {!open && unread > 0 && <span aria-hidden="true" className="absolute inset-0 animate-ping-slow rounded-full bg-brand-500" />}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={open ? "close" : "open"}
-            initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
-            animate={{ rotate: 0, opacity: 1, scale: 1 }}
-            exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.2 }}
-            className="relative"
-          >
-            {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
-          </motion.span>
-        </AnimatePresence>
+        <span className="relative">{open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}</span>
         {!open && unread > 0 && (
           <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] font-semibold text-white ring-2 ring-ink-950">
             {unread}
@@ -634,7 +609,7 @@ export function LiveChat() {
         {!open && unread === 0 && online && (
           <span aria-hidden="true" className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-brand-600 bg-emerald-400" />
         )}
-      </motion.button>
+      </button>
     </>
   );
 }

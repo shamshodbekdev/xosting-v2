@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Lock, RotateCw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { SITE } from "@/lib/site";
@@ -21,7 +18,6 @@ const SHOTS = {
 } as const;
 
 const PANEL_BG = "#edf2fc"; // ISPmanager page background, sampled from the screenshots
-const ease = [0.16, 1, 0.3, 1] as const;
 
 export function IspPanel() {
   const t = useTranslations("Hero.panel");
@@ -30,7 +26,7 @@ export function IspPanel() {
   return (
     <figure className="relative">
       {/* Desktop: browser window */}
-      <div className="gradient-border relative hidden overflow-hidden rounded-[28px] bg-ink-900/80 shadow-[0_40px_120px_-30px_rgb(37_99_235/0.45)] backdrop-blur-xl md:block">
+      <div className="relative hidden overflow-hidden rounded-[24px] border border-line-strong bg-ink-800 shadow-[0_30px_80px_-30px_rgb(15_23_42/0.35)] md:block">
         <BrowserBar status={t("status")} />
         <Image
           src={`/panel/desktop-${lang}.webp`}
@@ -44,14 +40,11 @@ export function IspPanel() {
       </div>
 
       {/* Phone: on its own below md, in front of the browser from lg */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.9, duration: 1, ease }}
+      <div
         className="mx-auto w-[min(78vw,300px)] md:hidden lg:absolute lg:-bottom-12 lg:-right-4 lg:mx-0 lg:block lg:w-[210px] xl:-right-14 xl:w-[230px]"
       >
         <Phone lang={lang} alt={t("alt")} />
-      </motion.div>
+      </div>
 
       <figcaption className="sr-only">{t("alt")}</figcaption>
     </figure>
@@ -60,24 +53,21 @@ export function IspPanel() {
 
 function BrowserBar({ status }: { status: string }) {
   return (
-    <div className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-3">
+    <div className="flex items-center gap-3 border-b border-line px-5 py-3">
       <div className="flex gap-1.5" aria-hidden="true">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
       </div>
-      <div className="mx-auto flex min-w-0 items-center gap-1.5 rounded-md bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-white/55">
-        <Lock className="h-3 w-3 shrink-0 text-emerald-400" aria-hidden="true" />
+      <div className="mx-auto flex min-w-0 items-center gap-1.5 rounded-md bg-card px-3 py-1 font-mono text-[11px] text-fg-subtle">
+        <Lock className="h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
         <span className="truncate">
           {SITE.panelHost}
-          <span className="text-white/30">:1500/ispmgr</span>
+          <span className="text-fg-faint">:1500/ispmgr</span>
         </span>
       </div>
-      <div className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
-        <span className="relative flex h-1.5 w-1.5">
-          <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-emerald-400" />
-          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-        </span>
+      <div className="flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+        <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
         {status}
       </div>
     </div>
@@ -94,7 +84,7 @@ function Phone({ lang, alt }: { lang: "en" | "ru"; alt: string }) {
   return (
     // the outer box is the size container, so cqw below resolves against the phone's width
     <div style={{ containerType: "inline-size" }}>
-    <div className="relative rounded-[16cqw] bg-[#0b0d12] p-[3.2cqw] shadow-[0_50px_100px_-30px_rgb(0_0_0/0.8),0_30px_80px_-40px_rgb(37_99_235/0.6)] ring-1 ring-white/15">
+    <div className="relative rounded-[16cqw] bg-[#0b0d12] p-[3.2cqw] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.5)] ring-1 ring-black/10">
       {/* side buttons */}
       <span aria-hidden="true" className="absolute -left-[1.1cqw] top-[22%] h-[9%] w-[1.1cqw] rounded-l bg-[#1d212b]" />
       <span aria-hidden="true" className="absolute -left-[1.1cqw] top-[33%] h-[9%] w-[1.1cqw] rounded-l bg-[#1d212b]" />
@@ -159,7 +149,7 @@ function SafariBar() {
   return (
     <div
       aria-hidden="true"
-      className="relative shrink-0 border-t border-black/[0.06] bg-white/85 px-[4cqw] pb-[6.5cqw] pt-[2.6cqw] backdrop-blur"
+      className="relative shrink-0 border-t border-black/[0.06] bg-white px-[4cqw] pb-[6.5cqw] pt-[2.6cqw]"
     >
       <div
         className="flex h-[10.5cqw] items-center justify-center gap-[1.6cqw] rounded-[3.4cqw] bg-[#e7e9ef] text-[#111827]"

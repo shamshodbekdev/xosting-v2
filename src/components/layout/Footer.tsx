@@ -51,7 +51,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative mt-10 border-t border-white/[0.06] bg-ink-950">
+    <footer className="relative mt-10 border-t border-line bg-ink-950">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 mx-auto h-px max-w-3xl bg-gradient-to-r from-transparent via-brand-400/60 to-transparent" />
 
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 sm:pt-20 lg:px-8">
@@ -61,7 +61,7 @@ export function Footer() {
             <Link href="/" className="inline-block rounded-lg" aria-label="xosting.net">
               <Logo className="h-7" />
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">{t("about")}</p>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-fg-subtle">{t("about")}</p>
             <ul className="mt-6 flex gap-2.5">
               {socials.map(({ label, href, icon: Icon }) => (
                 <li key={href}>
@@ -70,7 +70,7 @@ export function Footer() {
                     aria-label={label}
                     title={label}
                     {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white/60 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/10 hover:text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-fg-subtle transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/10 hover:text-fg"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -81,16 +81,16 @@ export function Footer() {
 
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h3 className="text-sm font-semibold text-white">{col.title}</h3>
+              <h3 className="text-sm font-semibold text-fg">{col.title}</h3>
               <ul className="mt-5 space-y-3">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     {l.href.startsWith("/") ? (
-                      <Link href={l.href} className="text-sm text-white/65 transition-colors hover:text-white">
+                      <Link href={l.href} className="text-sm text-fg-subtle transition-colors hover:text-fg">
                         {l.label}
                       </Link>
                     ) : (
-                      <a href={l.href} className="text-sm text-white/65 transition-colors hover:text-white">
+                      <a href={l.href} className="text-sm text-fg-subtle transition-colors hover:text-fg">
                         {l.label}
                       </a>
                     )}
@@ -101,7 +101,7 @@ export function Footer() {
           ))}
 
           <div>
-            <h3 className="text-sm font-semibold text-white">{t("contact")}</h3>
+            <h3 className="text-sm font-semibold text-fg">{t("contact")}</h3>
             <ul className="mt-5 space-y-4">
               {contacts.map(({ label, value, href, icon: Icon, external }) => (
                 <li key={href}>
@@ -110,12 +110,12 @@ export function Footer() {
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="group flex items-center gap-3"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-brand-300 transition-colors group-hover:border-brand-400/40 group-hover:bg-brand-500/10">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-card text-brand-300 transition-colors group-hover:border-brand-400/40 group-hover:bg-brand-500/10">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-xs text-white/60">{label}</span>
-                      <span className="block truncate text-sm text-white/75 transition-colors group-hover:text-white">{value}</span>
+                      <span className="block text-xs text-fg-subtle">{label}</span>
+                      <span className="block truncate text-sm text-fg-muted transition-colors group-hover:text-fg">{value}</span>
                     </span>
                   </a>
                 </li>
@@ -124,15 +124,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse items-center justify-between gap-4 border-t border-white/[0.06] pt-8 text-sm text-white/60 sm:flex-row">
+        <div className="mt-14 flex flex-col-reverse items-center justify-between gap-4 border-t border-line pt-8 text-sm text-fg-subtle sm:flex-row">
           <p>
             © {year} xosting.net. {t("rights")}
           </p>
           <nav aria-label={t("legal")} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <Link href="/terms" className="py-1 transition-colors hover:text-white">
+            <Link href="/terms" className="py-1 transition-colors hover:text-fg">
               {t("links.terms")}
             </Link>
-            <Link href="/privacy" className="py-1 transition-colors hover:text-white">
+            <Link href="/privacy" className="py-1 transition-colors hover:text-fg">
               {t("links.privacy")}
             </Link>
           </nav>

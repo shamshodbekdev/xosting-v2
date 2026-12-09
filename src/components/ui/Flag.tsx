@@ -8,7 +8,7 @@ export function Flag({ locale, className }: { locale: Locale; className?: string
       viewBox="0 0 40 40"
       aria-hidden="true"
       focusable="false"
-      className={cn("h-5 w-5 shrink-0 overflow-hidden rounded-full ring-1 ring-white/20", className)}
+      className={cn("h-5 w-5 shrink-0 overflow-hidden rounded-full ring-1 ring-line-strong", className)}
     >
       {locale === "en" ? <UnitedKingdom /> : locale === "ru" ? <Russia /> : <Uzbekistan />}
     </svg>

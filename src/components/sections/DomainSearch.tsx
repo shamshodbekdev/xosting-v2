@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Globe, Loader2, Search, XCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { SITE, orderUrl } from "@/lib/site";
@@ -109,29 +108,17 @@ export function DomainSearch() {
     <div id="domain" className="w-full scroll-mt-28">
       <form onSubmit={onSubmit} role="search" noValidate className="w-full">
         <div className="relative">
-          {/* Animated glow ring on focus */}
-          <motion.div
-            aria-hidden="true"
-            animate={{ opacity: focused ? 1 : 0, scale: focused ? 1 : 0.98 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="pointer-events-none absolute -inset-[3px] rounded-[22px] bg-[conic-gradient(from_180deg_at_50%_50%,#3b82f6,#22d3ee,#8b5cf6,#3b82f6)] opacity-0 blur-[2px]"
-          />
-          <motion.div
-            aria-hidden="true"
-            animate={{ opacity: focused ? 0.55 : 0 }}
-            className="pointer-events-none absolute -inset-4 rounded-[32px] bg-brand-500/30 blur-2xl"
-          />
-
           <div
             className={cn(
-              "relative flex items-center gap-2 rounded-[20px] border bg-ink-900/90 p-2 backdrop-blur-xl transition-colors duration-300",
-              error ? "border-red-400/60" : "border-white/10",
+              "relative flex items-center gap-2 rounded-[20px] border bg-ink-800 p-2 shadow-sm transition-[border-color,box-shadow] duration-150",
+              error ? "border-red-500/60" : "border-line-strong",
+              focused && !error && "border-brand-500 ring-4 ring-brand-500/15",
             )}
           >
             <label htmlFor={inputId} className="sr-only">
               {t("searchLabel")}
             </label>
-            <Globe className="ml-3 hidden h-5 w-5 shrink-0 text-white/60 sm:block" aria-hidden="true" />
+            <Globe className="ml-3 hidden h-5 w-5 shrink-0 text-fg-subtle sm:block" aria-hidden="true" />
             <input
               id={inputId}
               type="text"
@@ -149,9 +136,9 @@ export function DomainSearch() {
               placeholder={t("searchPlaceholder")}
               aria-invalid={!!error}
               aria-describedby={error ? errorId : main ? resultsId : undefined}
-              className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-white placeholder:text-white/50 focus:outline-none sm:px-1"
+              className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-fg placeholder:text-fg-faint focus:outline-none sm:px-1"
             />
-            <span className="hidden shrink-0 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 font-mono text-sm text-white/70 sm:block">
+            <span className="hidden shrink-0 rounded-lg border border-line bg-card px-2.5 py-1.5 font-mono text-sm text-fg-subtle sm:block">
               {value.includes(".") ? value.slice(value.indexOf(".")).toLowerCase() : zone}
             </span>
             <Button type="submit" size="md" className="h-12 shrink-0 rounded-[14px] px-4 sm:px-6" disabled={loading}>
@@ -162,23 +149,14 @@ export function DomainSearch() {
           </div>
         </div>
 
-        <AnimatePresence>
-          {error && (
-            <motion.p
-              id={errorId}
-              role="alert"
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="mt-3 text-sm text-red-300"
-            >
-              {error === "invalid" ? t("searchError") : t("domain.unsupported", { zones: ZONES.join(", ") })}
-            </motion.p>
-          )}
-        </AnimatePresence>
+        {error && (
+          <p id={errorId} role="alert" className="mt-3 animate-fade-in text-sm text-red-600 dark:text-red-300">
+            {error === "invalid" ? t("searchError") : t("domain.unsupported", { zones: ZONES.join(", ") })}
+          </p>
+        )}
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
-          <span className="text-white/60">{t("searchHint")}:</span>
+          <span className="text-fg-subtle">{t("searchHint")}:</span>
           {ZONES.map((z) => (
             <button
               key={z}
@@ -186,10 +164,10 @@ export function DomainSearch() {
               onClick={() => setZone(z)}
               aria-pressed={zone === z}
               className={cn(
-                "min-h-8 rounded-full border px-3 py-1 font-mono text-[13px] transition-all duration-200",
+                "min-h-8 rounded-full border px-3 py-1 font-mono text-[13px] transition-colors duration-150",
                 zone === z
-                  ? "border-brand-400/60 bg-brand-500/15 text-white shadow-[0_0_20px_-4px_rgb(59_130_246/0.6)]"
-                  : "border-white/10 text-white/70 hover:border-white/25 hover:text-white",
+                  ? "border-brand-500/60 bg-brand-500/10 text-fg"
+                  : "border-line text-fg-subtle hover:border-line-strong hover:text-fg",
               )}
             >
               {z}
@@ -199,24 +177,20 @@ export function DomainSearch() {
       </form>
 
       <div id={resultsId} aria-live="polite" className="text-left">
-        {loading && <p className="mt-5 text-center text-sm text-white/60">{t("domain.checking")}</p>}
+        {loading && <p className="mt-5 text-center text-sm text-fg-subtle">{t("domain.checking")}</p>}
         {main && !loading && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="glass mt-5 overflow-hidden rounded-2xl"
-          >
+          <div className="glass mt-5 animate-fade-in overflow-hidden rounded-2xl">
             <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
               <div className="flex items-start gap-3">
                 {main.status === "available" ? (
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 ) : (
-                  <XCircle className={cn("mt-0.5 h-6 w-6 shrink-0", main.status === "taken" ? "text-red-400" : "text-amber-300")} aria-hidden="true" />
+                  <XCircle className={cn("mt-0.5 h-6 w-6 shrink-0", main.status === "taken" ? "text-red-500" : "text-amber-500")} aria-hidden="true" />
                 )}
                 <div className="min-w-0">
-                  <p className="break-all text-base font-semibold text-white">{statusText(main)}</p>
+                  <p className="break-all text-base font-semibold text-fg">{statusText(main)}</p>
                   {main.status === "available" && main.price !== null && (
-                    <p className="mt-0.5 text-sm text-white/65">
+                    <p className="mt-0.5 text-sm text-fg-subtle">
                       {t("domain.perYear", { price: formatPrice(main.price) })} · {t("domain.withHosting")}
                     </p>
                   )}
@@ -225,7 +199,7 @@ export function DomainSearch() {
               {main.status === "available" && (
                 <a
                   href={orderUrl(locale, { plan: "business", cycle: "yearly", domain: main.domain })}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-cyan-glow px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:brightness-110"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-500"
                 >
                   {t("domain.order")}
                   <ArrowRight className="h-4 w-4" />
@@ -233,23 +207,23 @@ export function DomainSearch() {
               )}
             </div>
             {others.length > 0 && (
-              <div className="border-t border-white/[0.06] px-4 py-3 sm:px-5">
-                <p className="mb-2 text-xs font-medium uppercase tracking-wider text-white/60">{t("domain.others")}</p>
+              <div className="border-t border-line px-4 py-3 sm:px-5">
+                <p className="mb-2 text-xs font-medium uppercase tracking-wider text-fg-subtle">{t("domain.others")}</p>
                 <ul className="grid gap-1.5 sm:grid-cols-2">
                   {others.map((r) => (
                     <li key={r.domain} className="flex items-center justify-between gap-3 rounded-xl px-2 py-1.5 text-sm">
-                      <span className={cn("break-all font-mono", r.status === "available" ? "text-white" : "text-white/60 line-through")}>
+                      <span className={cn("break-all font-mono", r.status === "available" ? "text-fg" : "text-fg-subtle line-through")}>
                         {r.domain}
                       </span>
                       {r.status === "available" && r.price !== null ? (
                         <a
                           href={orderUrl(locale, { plan: "business", cycle: "yearly", domain: r.domain })}
-                          className="shrink-0 rounded-full border border-white/10 px-3 py-1 text-xs text-white/80 transition hover:border-brand-400/50 hover:text-white"
+                          className="shrink-0 rounded-full border border-line px-3 py-1 text-xs text-fg-muted transition hover:border-brand-400/50 hover:text-fg"
                         >
                           {t("domain.perYear", { price: formatPrice(r.price) })}
                         </a>
                       ) : (
-                        <span className="shrink-0 text-xs text-white/50">
+                        <span className="shrink-0 text-xs text-fg-faint">
                           {r.status === "taken" ? "—" : "?"}
                         </span>
                       )}
@@ -258,7 +232,7 @@ export function DomainSearch() {
                 </ul>
               </div>
             )}
-          </motion.div>
+          </div>
         )}
       </div>
     </div>

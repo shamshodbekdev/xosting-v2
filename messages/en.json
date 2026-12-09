@@ -22,7 +22,9 @@
     "closeMenu": "Close menu",
     "language": "Choose language",
     "home": "Home",
-    "how": "How it works"
+    "how": "How it works",
+    "themeLight": "Light mode",
+    "themeDark": "Dark mode"
   },
   "Hero": {
     "badge": "24-hour free trial · NVMe SSD · free SSL",
