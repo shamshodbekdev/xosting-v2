@@ -48,7 +48,7 @@ export function Hero() {
           </div>
 
           <div className="mt-8 flex w-full animate-fade-up flex-col items-center justify-center gap-3 [animation-delay:240ms] sm:w-auto sm:flex-row">
-            <ButtonLink href="#pricing" size="lg" className="w-full sm:w-auto">
+            <ButtonLink href="#pricing" variant="dark" size="lg" className="w-full sm:w-auto">
               {t("ctaPrimary")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
             </ButtonLink>

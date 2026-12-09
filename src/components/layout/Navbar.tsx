@@ -107,7 +107,7 @@ export function Navbar() {
           <ButtonLink href={authLink(locale)} variant="ghost" size="sm" className="hidden lg:inline-flex">
             {t("login")}
           </ButtonLink>
-          <ButtonLink href={authLink(locale, "register")} size="sm" className="hidden sm:inline-flex">
+          <ButtonLink href={authLink(locale, "register")} variant="soft" size="sm" className="hidden sm:inline-flex">
             {t("start")}
             <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
           </ButtonLink>
