@@ -33,7 +33,7 @@ export function FAQ() {
                 <div
                   className={cn(
                     "overflow-hidden rounded-2xl border transition-colors duration-300",
-                    isOpen ? "border-rose-300 bg-ink-800 shadow-md shadow-slate-900/[0.04] dark:border-rose-400/30" : "border-line bg-ink-800 hover:border-line-strong",
+                    isOpen ? "border-line-strong bg-ink-800 shadow-md shadow-slate-900/[0.04]" : "border-line bg-ink-800 hover:border-line-strong",
                   )}
                 >
                   <h3>
@@ -49,7 +49,7 @@ export function FAQ() {
                       <span
                         className={cn(
                           "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color] duration-300",
-                          isOpen ? "rotate-45 border-rose-300 bg-rose-50 text-rose-600 dark:border-rose-400/30 dark:bg-rose-400/10 dark:text-rose-300" : "border-line text-fg-subtle",
+                          isOpen ? "rotate-45 border-blue-200 bg-blue-50 text-blue-700 dark:border-brand-400/30 dark:bg-brand-400/10 dark:text-brand-300" : "border-line text-fg-subtle",
                         )}
                       >
                         <Plus className="h-4 w-4" aria-hidden="true" />

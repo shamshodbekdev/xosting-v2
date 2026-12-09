@@ -8,9 +8,7 @@ import { SectionHeading } from "../ui/SectionHeading";
 const ICONS = [UserPlus, Wallet, Rocket] as const;
 /** one colour per step: sign up, pay, launch */
 const TONES = [
-  { tile: "bg-sky-100 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300", badge: "bg-sky-700 text-white" },
-  { tile: "bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300", badge: "bg-amber-400 text-amber-950" },
-  { tile: "bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300", badge: "bg-emerald-700 text-white" },
+  { tile: "bg-blue-50 text-blue-700 dark:bg-brand-400/15 dark:text-brand-300", badge: "bg-brand-600 text-white" },
 ] as const;
 
 type Step = { title: string; description: string };
@@ -42,7 +40,7 @@ export function HowItWorks() {
           />
           {steps.map((step, i) => {
             const Icon = ICONS[i] ?? Rocket;
-            const tone = TONES[i] ?? TONES[0];
+            const tone = TONES[0];
             return (
               <Reveal as="li" key={step.title} delay={i * 120} className="relative">
                 <div className="glass group flex h-full flex-col items-center rounded-3xl px-6 pb-8 pt-6 text-center transition-transform duration-300 hover:-translate-y-1">

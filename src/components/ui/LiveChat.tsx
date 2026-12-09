@@ -95,6 +95,20 @@ export function LiveChat() {
   const ids = { name: useId(), phone: useId(), message: useId(), nameErr: useId(), phoneErr: useId(), messageErr: useId(), panel: useId() };
 
   const [open, setOpen] = useState(false);
+  // on phones the launcher waits until the visitor scrolls past the first screen,
+  // so it never sits on top of the hero buttons
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 639px)");
+    const update = () => setTucked(phone.matches && window.scrollY < 520);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    phone.addEventListener("change", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      phone.removeEventListener("change", update);
+    };
+  }, []);
   const [online, setOnline] = useState<boolean | null>(null);
   const [session, setSession] = useState<Stored | null>(null);
   const [messages, setMessages] = useState<ServerMessage[]>([]);
@@ -598,7 +612,11 @@ export function LiveChat() {
         aria-expanded={open}
         aria-controls={open ? ids.panel : undefined}
         aria-label={open ? t("close") : unread ? `${t("open")} — ${t("unread", { count: unread })}` : t("open")}
-        className="fixed bottom-5 right-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30 transition-transform hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6"
+        tabIndex={tucked && !open && !unread ? -1 : undefined}
+        className={cn(
+          "fixed bottom-5 right-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-fg text-ink-950 shadow-lg shadow-slate-900/25 ring-1 ring-black/5 transition-[transform,opacity] duration-300 hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6",
+          tucked && !open && !unread && "pointer-events-none translate-y-6 opacity-0",
+        )}
       >
         <span className="relative">{open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}</span>
         {!open && unread > 0 && (
@@ -607,7 +625,7 @@ export function LiveChat() {
           </span>
         )}
         {!open && unread === 0 && online && (
-          <span aria-hidden="true" className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-brand-600 bg-emerald-400" />
+          <span aria-hidden="true" className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-fg bg-emerald-400" />
         )}
       </button>
     </>

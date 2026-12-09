@@ -91,7 +91,7 @@ export function Pricing() {
                   )}
                 >
                   {popular && (
-                    <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-3.5 py-1 text-xs font-semibold text-amber-950 shadow-md shadow-amber-500/25">
+                    <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-600 px-3.5 py-1 text-xs font-semibold text-white shadow-md shadow-brand-600/25">
                       <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                       {t("popular")}
                     </span>

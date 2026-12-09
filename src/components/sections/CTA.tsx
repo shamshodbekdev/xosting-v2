@@ -16,11 +16,11 @@ export function CTA() {
           {/* a dark band in both themes: the one strong contrast near the end of the page */}
           <div
             data-theme="dark"
-            className="relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#0b1220_0%,#1e1b4b_55%,#0c4a6e_100%)] px-6 py-16 text-center text-fg shadow-[0_30px_80px_-30px_rgb(30_27_75/0.6)] sm:px-12 sm:py-24"
+            className="relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#0b1220_0%,#111c3a_60%,#172554_100%)] px-6 py-16 text-center text-fg shadow-[0_30px_80px_-30px_rgb(30_27_75/0.6)] sm:px-12 sm:py-24"
           >
             <div
               aria-hidden="true"
-              className="absolute inset-0 -z-10 bg-[radial-gradient(45%_60%_at_10%_0%,rgb(59_130_246/0.35),transparent_70%),radial-gradient(40%_60%_at_95%_100%,rgb(236_72_153/0.25),transparent_70%)]"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(45%_60%_at_10%_0%,rgb(59_130_246/0.35),transparent_70%),radial-gradient(40%_60%_at_95%_100%,rgb(99_102_241/0.22),transparent_70%)]"
             />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid opacity-40 mask-fade-y" />
 

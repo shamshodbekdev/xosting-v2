@@ -12,7 +12,7 @@ export function Hero() {
       {/* static colour wash (gradients only: no blur filter, nothing moves) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(40%_45%_at_15%_10%,rgb(59_130_246/0.16),transparent_70%),radial-gradient(35%_40%_at_85%_5%,rgb(168_85_247/0.14),transparent_70%),radial-gradient(40%_35%_at_60%_55%,rgb(251_191_36/0.10),transparent_70%)] dark:bg-[radial-gradient(40%_45%_at_15%_10%,rgb(59_130_246/0.22),transparent_70%),radial-gradient(35%_40%_at_85%_5%,rgb(168_85_247/0.18),transparent_70%),radial-gradient(40%_35%_at_60%_55%,rgb(34_211_238/0.08),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(40%_45%_at_15%_10%,rgb(59_130_246/0.16),transparent_70%),radial-gradient(35%_40%_at_85%_5%,rgb(99_102_241/0.10),transparent_70%)] dark:bg-[radial-gradient(40%_45%_at_15%_10%,rgb(59_130_246/0.22),transparent_70%),radial-gradient(35%_40%_at_85%_5%,rgb(99_102_241/0.14),transparent_70%)]"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-grid opacity-60 mask-fade-y" />
 
