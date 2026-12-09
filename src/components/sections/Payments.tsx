@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -23,26 +24,34 @@ export function Payments() {
   return (
     <section id="payments" aria-labelledby="payments-title" className="relative overflow-hidden py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading id="payments-title" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
+        <SectionHeading id="payments-title" accent="sky" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
       </div>
-      <ul className="mx-auto mt-14 grid max-w-5xl grid-cols-3 gap-3 px-4 sm:grid-cols-5 sm:gap-4 sm:px-6 lg:grid-cols-9 lg:px-8">
-        {LOGOS.map((logo) => (
-          <li
-            key={logo.file}
-            className={`flex h-16 items-center justify-center rounded-2xl border border-line px-3 sm:h-20 ${logo.dark ? "bg-[#0f172a]" : "bg-white"}`}
-          >
-            <Image
-              src={`/payments/${logo.file}`}
-              alt={logo.name}
-              width={logo.w}
-              height={logo.h}
-              sizes="120px"
-              loading="lazy"
-              className="max-h-8 w-auto object-contain sm:max-h-9"
-            />
-          </li>
-        ))}
-      </ul>
+      {/* the strip scrolls by itself (transform only) and stops under the pointer;
+          the second copy is hidden from screen readers */}
+      <div className="mask-fade-x mt-14 flex overflow-hidden">
+        <ul
+          className="marquee-track flex w-max shrink-0 animate-marquee gap-4 pr-4"
+          style={{ "--marquee-duration": "40s" } as CSSProperties}
+        >
+          {[...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS].map((logo, i) => (
+            <li
+              key={`${logo.file}-${i}`}
+              aria-hidden={i >= LOGOS.length}
+              className={`flex h-16 w-36 shrink-0 items-center justify-center rounded-2xl border border-line px-5 shadow-sm transition-transform duration-300 hover:-translate-y-1 sm:h-20 sm:w-44 ${logo.dark ? "bg-[#0f172a]" : "bg-white"}`}
+            >
+              <Image
+                src={`/payments/${logo.file}`}
+                alt={i >= LOGOS.length ? "" : logo.name}
+                width={logo.w}
+                height={logo.h}
+                sizes="140px"
+                loading="lazy"
+                className="max-h-9 w-auto object-contain sm:max-h-11"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

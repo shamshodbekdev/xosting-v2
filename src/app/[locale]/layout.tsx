@@ -6,6 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { htmlLang, localePath, locales, ogLocale, routing } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
 import { Analytics } from "@/components/analytics/Analytics";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import "../globals.css";
 
 const inter = Inter({
@@ -86,7 +87,9 @@ export async function generateMetadata({ params }: Omit<LayoutProps, "children">
 }
 
 const THEME_SCRIPT =
-  '(function(){try{var t=(document.cookie.match(/(?:^|; )xosting-theme=(light|dark)/)||[])[1];if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}})();';
+  '(function(){try{var d=document.documentElement,t=(document.cookie.match(/(?:^|; )xosting-theme=(light|dark)/)||[])[1];if(t)d.setAttribute("data-theme",t);' +
+  // scroll reveal only when it can run; if the observer has not started in 3 s, show everything
+  'if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("reveal-ready");setTimeout(function(){if(!window.__reveal)d.classList.remove("reveal-ready")},3000)}}catch(e){}})();';
 
 /** Only what client components translate goes to the browser (the rest renders on the server) */
 const CLIENT_NAMESPACES = ["Common", "Nav", "Hero", "Pricing", "FAQ", "Chat"] as const;
@@ -109,6 +112,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <body className="min-h-dvh bg-ink-950 antialiased">
         <NextIntlClientProvider messages={pick(await getMessages(), CLIENT_NAMESPACES)}>
           {children}
+          <RevealObserver />
           <Analytics site="landing" />
         </NextIntlClientProvider>
       </body>

@@ -13,7 +13,16 @@ export function CTA() {
     <section aria-labelledby="cta-title" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[32px] border border-line bg-ink-900 px-6 py-16 text-center sm:px-12 sm:py-24">
+          {/* a dark band in both themes: the one strong contrast near the end of the page */}
+          <div
+            data-theme="dark"
+            className="relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#0b1220_0%,#1e1b4b_55%,#0c4a6e_100%)] px-6 py-16 text-center text-fg shadow-[0_30px_80px_-30px_rgb(30_27_75/0.6)] sm:px-12 sm:py-24"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(45%_60%_at_10%_0%,rgb(59_130_246/0.35),transparent_70%),radial-gradient(40%_60%_at_95%_100%,rgb(236_72_153/0.25),transparent_70%)]"
+            />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid opacity-40 mask-fade-y" />
 
             <h2 id="cta-title" className="mx-auto max-w-3xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-fg sm:text-5xl md:text-6xl">
               <span>{t("title")}</span>

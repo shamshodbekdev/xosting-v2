@@ -41,7 +41,7 @@ export function IspPanel() {
 
       {/* Phone: on its own below md, in front of the browser from lg */}
       <div
-        className="mx-auto w-[min(78vw,300px)] md:hidden lg:absolute lg:-bottom-12 lg:-right-4 lg:mx-0 lg:block lg:w-[210px] xl:-right-14 xl:w-[230px]"
+        className="mx-auto w-[min(78vw,300px)] lg:animate-float md:hidden lg:absolute lg:-bottom-12 lg:-right-4 lg:mx-0 lg:block lg:w-[210px] xl:-right-14 xl:w-[230px]"
       >
         <Phone lang={lang} alt={t("alt")} />
       </div>

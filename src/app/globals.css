@@ -36,11 +36,35 @@
   --color-cyan-glow: #22d3ee;
   --color-violet-glow: #8b5cf6;
 
+  /* Motion budget: only transform and opacity (the compositor animates them without
+     repainting), no blur filters, nothing that runs forever except the logo strip and
+     the floating phone. Everything stops for "reduce motion". */
   --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-rise: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
 
   @keyframes fade-in {
     from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  /* above-the-fold headline: moves in but never starts invisible (LCP) */
+  @keyframes rise {
+    from { transform: translate3d(0, 14px, 0); }
+    to { transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -12px, 0); }
+  }
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
   }
 }
 
@@ -141,12 +165,12 @@ section[id] {
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(100deg, #2563eb 0%, #0891b2 100%);
+  background-image: linear-gradient(100deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   [data-theme="dark"] & {
-    background-image: linear-gradient(100deg, #93c5fd 0%, #22d3ee 100%);
+    background-image: linear-gradient(100deg, #93c5fd 0%, #c4b5fd 55%, #f9a8d4 100%);
   }
 }
 
@@ -189,6 +213,39 @@ section[id] {
 }
 
 /* Hide the scrollbar inside the chat window but keep it scrollable */
+/* ---------- Scroll reveal ----------
+ * <html class="reveal-ready"> is set before paint only when the browser can observe; the
+ * RevealObserver marks blocks [data-shown] as they enter the screen. Without JS, or if the
+ * observer never starts, everything is simply visible. */
+[data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+/* the logo strip stops under the pointer */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* smooth open/close for the FAQ answers without measuring heights */
+.faq-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.faq-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.faq-collapse > * {
+  overflow: hidden;
+}
+
 .scrollbar-none {
   scrollbar-width: none;
 }

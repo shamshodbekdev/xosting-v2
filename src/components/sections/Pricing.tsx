@@ -31,6 +31,7 @@ export function Pricing() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="pricing-title"
+          accent="emerald"
           eyebrow={t("eyebrow")}
           title={
             <>
@@ -41,7 +42,15 @@ export function Pricing() {
         />
 
         <Reveal className="mt-10 flex justify-center">
-          <div role="radiogroup" aria-label={`${t("monthly")} / ${t("yearly")}`} className="glass relative inline-flex rounded-full p-1">
+          <div role="radiogroup" aria-label={`${t("monthly")} / ${t("yearly")}`} className="glass relative grid grid-cols-2 rounded-full p-1">
+            {/* the pill slides under the chosen option (transform only) */}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute bottom-1 left-1 top-1 w-[calc(50%-4px)] rounded-full bg-brand-600 shadow-md shadow-brand-600/25 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                billing === "yearly" && "translate-x-full",
+              )}
+            />
             {(["monthly", "yearly"] as const).map((b) => (
               <button
                 key={b}
@@ -50,8 +59,8 @@ export function Pricing() {
                 aria-checked={billing === b}
                 onClick={() => setBilling(b)}
                 className={cn(
-                  "flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors duration-150 sm:px-6",
-                  billing === b ? "bg-brand-600 text-white" : "text-fg-subtle hover:text-fg",
+                  "relative z-10 flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors duration-300 sm:px-6",
+                  billing === b ? "text-white" : "text-fg-subtle hover:text-fg",
                 )}
               >
                 {t(b)}
@@ -66,23 +75,23 @@ export function Pricing() {
         </Reveal>
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {PLANS.map((plan) => {
+          {PLANS.map((plan, i) => {
             const popular = "popular" in plan && plan.popular;
             const perMonth = billing === "yearly" ? plan.monthly * (1 - YEARLY_DISCOUNT) : plan.monthly;
             const features = t.raw(`plans.${plan.key}.features`) as string[];
 
             return (
-              <Reveal as="li" key={plan.key} className="h-full">
+              <Reveal as="li" key={plan.key} delay={i * 80} className="h-full">
                 <div
                   className={cn(
-                    "group relative flex h-full flex-col rounded-3xl p-7 transition-colors duration-150",
+                    "group relative flex h-full flex-col rounded-3xl p-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5",
                     popular
-                      ? "border-2 border-brand-500 bg-ink-800 shadow-[0_20px_50px_-25px_rgb(37_99_235/0.45)]"
-                      : "glass hover:border-brand-500/40",
+                      ? "border-2 border-brand-500 bg-ink-800 shadow-[0_24px_60px_-28px_rgb(37_99_235/0.5)]"
+                      : "glass hover:border-line-strong hover:shadow-xl hover:shadow-slate-900/[0.06]",
                   )}
                 >
                   {popular && (
-                    <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-600 px-3.5 py-1 text-xs font-semibold text-white">
+                    <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-3.5 py-1 text-xs font-semibold text-amber-950 shadow-md shadow-amber-500/25">
                       <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                       {t("popular")}
                     </span>
@@ -94,7 +103,7 @@ export function Pricing() {
                   </p>
 
                   <div className="mt-6 flex items-baseline gap-1.5">
-                    <span className="block text-4xl font-semibold tabular-nums tracking-tight text-fg">
+                    <span key={billing} className="block animate-fade-in text-4xl font-semibold tabular-nums tracking-tight text-fg">
                       {formatPrice(perMonth)}
                     </span>
                     <span className="text-sm text-fg-subtle">
@@ -124,7 +133,7 @@ export function Pricing() {
                         <span
                           className={cn(
                             "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
-                            popular ? "bg-brand-500/15 text-brand-400" : "bg-card-strong text-fg-subtle",
+                            popular ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300" : "bg-card-strong text-fg-subtle",
                           )}
                         >
                           <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />

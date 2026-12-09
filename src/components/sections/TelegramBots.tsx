@@ -25,7 +25,7 @@ export function TelegramBots() {
   const t = useTranslations("TelegramBots");
 
   return (
-    <section id="telegram-bots" aria-labelledby="bots-title" className="relative overflow-hidden py-20 sm:py-28">
+    <section id="telegram-bots" aria-labelledby="bots-title" className="relative overflow-hidden border-y border-line bg-sky-50/60 py-20 dark:bg-ink-900 sm:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:px-8">
         <Reveal>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#26A5E4]/25 bg-[#26A5E4]/10 px-3.5 py-1 text-xs font-medium uppercase tracking-[0.18em] text-[#0b6fa4] dark:text-[#5cc0f0]">
@@ -44,7 +44,7 @@ export function TelegramBots() {
             {RUNTIMES.map(({ key, slug, libs }) => (
               <li
                 key={key}
-                className="glass flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-colors duration-300 hover:border-brand-500/30"
+                className="glass flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-[transform,border-color] duration-300 hover:translate-x-1 hover:border-sky-400/50"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-card">
                   <BrandMark slug={slug} className="h-5 w-5" />
@@ -85,7 +85,7 @@ export function TelegramBots() {
           <BotCodeWindow reply={t("reply")} tabsLabel={t("tabsLabel")} status={t("status")} />
 
           {/* Telegram chat preview */}
-          <div className="relative z-10 mx-auto -mt-8 w-[88%] max-w-sm rounded-2xl border border-line bg-ink-800/95 p-4 shadow-2xl shadow-black/50 backdrop-blur-xl sm:absolute sm:-bottom-10 sm:-right-4 sm:mt-0 sm:w-72 lg:-right-8">
+          <div className="relative z-10 mx-auto -mt-8 w-[88%] max-w-sm rounded-2xl border border-line bg-ink-800 p-4 shadow-2xl shadow-slate-900/20 sm:absolute sm:-bottom-10 sm:-right-4 sm:mt-0 sm:w-72 lg:-right-8">
             <div className="flex items-center gap-2.5 border-b border-line pb-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#2AABEE] to-[#229ED9] text-white">
                 <TelegramIcon className="h-4 w-4" />

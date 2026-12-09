@@ -27,6 +27,7 @@ export function TechStack() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="tech-title"
+          accent="teal"
           eyebrow={t("eyebrow")}
           title={
             <>
@@ -37,20 +38,21 @@ export function TechStack() {
         />
 
         <ul className="mt-14 grid grid-cols-2 gap-3 sm:mt-16 sm:grid-cols-3 sm:gap-4 lg:grid-cols-9 lg:gap-3">
-          {STACK.map(({ slug, category }) => {
+          {STACK.map(({ slug, category }, i) => {
             const icon = BRAND_ICONS[slug];
             return (
               <Reveal
                 as="li"
                 key={slug}
+                delay={(i % 9) * 50}
                 // the last tile spans both columns on the 2-col phone grid so the grid never ends ragged
                 className="h-full max-sm:last:col-span-2"
               >
                 <div
                   style={{ "--brand": icon.display } as CSSProperties}
-                  className="group glass relative flex h-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl px-3 py-6 text-center transition-colors duration-150 hover:border-[color-mix(in_srgb,var(--brand)_45%,transparent)] sm:py-7"
+                  className="group glass relative flex h-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl px-3 py-6 text-center transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--brand)_45%,transparent)] hover:shadow-lg hover:shadow-slate-900/[0.05] sm:py-7"
                 >
-                  <span className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-card transition-transform duration-150">
+                  <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] transition-transform duration-300 group-hover:scale-110">
                     <BrandMark slug={slug} className="h-6 w-6" />
                   </span>
                   <span className="relative">

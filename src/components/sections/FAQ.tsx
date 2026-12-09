@@ -19,9 +19,9 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative py-20 sm:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="relative border-y border-line bg-ink-900 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading id="faq-title" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
+        <SectionHeading id="faq-title" accent="rose" eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
         <ul className="mt-12 space-y-3">
           {items.map((item, i) => {
@@ -33,7 +33,7 @@ export function FAQ() {
                 <div
                   className={cn(
                     "overflow-hidden rounded-2xl border transition-colors duration-300",
-                    isOpen ? "border-brand-400/30 bg-card" : "border-line bg-card hover:border-brand-500/30",
+                    isOpen ? "border-rose-300 bg-ink-800 shadow-md shadow-slate-900/[0.04] dark:border-rose-400/30" : "border-line bg-ink-800 hover:border-line-strong",
                   )}
                 >
                   <h3>
@@ -48,19 +48,19 @@ export function FAQ() {
                       {item.q}
                       <span
                         className={cn(
-                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-transform duration-200",
-                          isOpen ? "rotate-45 border-brand-500/40 bg-brand-500/10 text-brand-400" : "border-line text-fg-subtle",
+                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color] duration-300",
+                          isOpen ? "rotate-45 border-rose-300 bg-rose-50 text-rose-600 dark:border-rose-400/30 dark:bg-rose-400/10 dark:text-rose-300" : "border-line text-fg-subtle",
                         )}
                       >
                         <Plus className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </button>
                   </h3>
-                  {isOpen && (
-                    <div id={panelId} role="region" aria-labelledby={btnId} className="animate-fade-in">
+                  <div id={panelId} role="region" aria-labelledby={btnId} aria-hidden={!isOpen} data-open={isOpen} className="faq-collapse">
+                    <div>
                       <p className="px-5 pb-6 text-[15px] leading-relaxed text-fg-subtle sm:px-6">{item.a}</p>
                     </div>
-                  )}
+                  </div>
                 </div>
               </Reveal>
             );
